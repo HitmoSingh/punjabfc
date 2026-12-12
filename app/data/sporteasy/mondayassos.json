@@ -3,7 +3,7 @@
   "name": "MondayAssos",
   "url": "https://punjab-fc-mondayassos.sporteasy.net",
   "season": "2026-2027",
-  "updatedAt": "2026-12-12T15:37:16.010Z",
+  "updatedAt": "2026-12-12T15:39:59.219Z",
   "players": [
     {
       "slug": null,
@@ -194,6 +194,122 @@
       }
     },
     {
+      "slug": "gurpal-singh",
+      "firstName": "Gurpal",
+      "lastName": "Singh",
+      "displayName": "Gurpal Singh",
+      "played": 4,
+      "wins": 3,
+      "draws": 0,
+      "losses": 1,
+      "goals": 2,
+      "assists": 2,
+      "motm": 0,
+      "rating": {
+        "avg": 8,
+        "max": 8,
+        "min": 8
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Abdu",
+      "lastName": "",
+      "displayName": "Abdu",
+      "played": 2,
+      "wins": 1,
+      "draws": 0,
+      "losses": 1,
+      "goals": 2,
+      "assists": 0,
+      "motm": 0,
+      "rating": {
+        "avg": 6.5,
+        "max": 7,
+        "min": 6
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Dudley",
+      "lastName": "Charles",
+      "displayName": "Dudley Charles",
+      "played": 2,
+      "wins": 1,
+      "draws": 0,
+      "losses": 1,
+      "goals": 5,
+      "assists": 0,
+      "motm": 0,
+      "rating": {
+        "avg": 6,
+        "max": 8,
+        "min": 4
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Ilyes",
+      "lastName": "",
+      "displayName": "Ilyes",
+      "played": 2,
+      "wins": 1,
+      "draws": 0,
+      "losses": 1,
+      "goals": 2,
+      "assists": 1,
+      "motm": 0,
+      "rating": {
+        "avg": 5.5,
+        "max": 7,
+        "min": 4
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Karan",
+      "lastName": "Gouss",
+      "displayName": "Karan Gouss",
+      "played": 2,
+      "wins": 2,
+      "draws": 0,
+      "losses": 0,
+      "goals": 2,
+      "assists": 1,
+      "motm": 0,
+      "rating": null,
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
       "slug": null,
       "firstName": "Medhi",
       "lastName": "Ben Hamoudi",
@@ -286,6 +402,26 @@
       }
     },
     {
+      "slug": "sahej-randhawa",
+      "firstName": "Sahej",
+      "lastName": "Singh",
+      "displayName": "Sahej Singh",
+      "played": 1,
+      "wins": 1,
+      "draws": 0,
+      "losses": 0,
+      "goals": 0,
+      "assists": 0,
+      "motm": 0,
+      "rating": null,
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
       "slug": "sukhdeep-shergill",
       "firstName": "Sukha",
       "lastName": "Shergill",
@@ -310,5 +446,146 @@
       }
     }
   ],
-  "matches": null
+  "matches": [
+    {
+      "id": "55799780",
+      "date": "2026-10-05T19:00:00.000Z",
+      "title": "Punjab FC - Real Dugny",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "Real Dugny",
+      "home": null,
+      "location": "France",
+      "played": true,
+      "scoreFor": 12,
+      "scoreAgainst": 4,
+      "result": "W"
+    },
+    {
+      "id": "55800145",
+      "date": "2026-10-12T19:00:00.000Z",
+      "title": "Punjab FC - Real Dugny",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "Real Dugny",
+      "home": null,
+      "location": "France",
+      "played": true,
+      "scoreFor": 14,
+      "scoreAgainst": 3,
+      "result": "W"
+    },
+    {
+      "id": "55798975",
+      "date": "2026-10-19T19:00:00.000Z",
+      "title": "Real Dugny - Punjab FC",
+      "competition": "Championnat FSGT",
+      "competitionType": "championship_match",
+      "opponent": "Real Dugny",
+      "home": false,
+      "location": "Alain Mimoun - Dugny",
+      "played": true,
+      "scoreFor": 10,
+      "scoreAgainst": 5,
+      "result": "W"
+    },
+    {
+      "id": "55798977",
+      "date": "2026-10-26T19:30:00.000Z",
+      "title": "LE PHOENIX - Punjab FC",
+      "competition": "Championnat FSGT",
+      "competitionType": "championship_match",
+      "opponent": "LE PHOENIX",
+      "home": false,
+      "location": "Pablo Neruda - Stains",
+      "played": true,
+      "scoreFor": 3,
+      "scoreAgainst": 5,
+      "result": "L"
+    },
+    {
+      "id": "55802455",
+      "date": "2026-11-02T20:00:00.000Z",
+      "title": "Punjab FC - M9 TEAM",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "M9 TEAM",
+      "home": true,
+      "location": "Stade Marville",
+      "played": true,
+      "scoreFor": 3,
+      "scoreAgainst": 7,
+      "result": "L"
+    },
+    {
+      "id": "55798979",
+      "date": "2026-11-09T19:30:00.000Z",
+      "title": "VILLETANEUSE FOOTBALL 93 - Punjab FC",
+      "competition": "Championnat FSGT",
+      "competitionType": "championship_match",
+      "opponent": "VILLETANEUSE FOOTBALL 93",
+      "home": false,
+      "location": "Dian - Villetaneuse",
+      "played": true,
+      "scoreFor": 7,
+      "scoreAgainst": 3,
+      "result": "W"
+    },
+    {
+      "id": "55798983",
+      "date": "2026-11-16T19:00:00.000Z",
+      "title": "FC NOISY LE SEC A - Punjab FC",
+      "competition": "Championnat FSGT",
+      "competitionType": "championship_match",
+      "opponent": "FC NOISY LE SEC A",
+      "home": false,
+      "location": "Marcel Gentillini - Noisy le Sec",
+      "played": true,
+      "scoreFor": 5,
+      "scoreAgainst": 0,
+      "result": "W"
+    },
+    {
+      "id": "55798985",
+      "date": "2026-11-23T20:00:00.000Z",
+      "title": "Punjab FC - FC ASTRO",
+      "competition": "Championnat FSGT",
+      "competitionType": "championship_match",
+      "opponent": "FC ASTRO",
+      "home": true,
+      "location": "51 Av. Roger Salengro, 93120 La Courneuve, France",
+      "played": true,
+      "scoreFor": 7,
+      "scoreAgainst": 1,
+      "result": "W"
+    },
+    {
+      "id": "55798987",
+      "date": "2026-11-30T19:00:00.000Z",
+      "title": "Punjab FC - AKAAL FC",
+      "competition": "Championnat FSGT",
+      "competitionType": "championship_match",
+      "opponent": "AKAAL FC",
+      "home": null,
+      "location": "51 Av. Roger Salengro, 93120 La Courneuve, France",
+      "played": true,
+      "scoreFor": 4,
+      "scoreAgainst": 1,
+      "result": "W"
+    },
+    {
+      "id": "55798989",
+      "date": "2026-12-07T19:15:00.000Z",
+      "title": "BDM - Punjab FC",
+      "competition": "Championnat FSGT",
+      "competitionType": "championship_match",
+      "opponent": "BDM",
+      "home": false,
+      "location": "Charles Grimaud - Montmagny 95",
+      "played": true,
+      "scoreFor": 5,
+      "scoreAgainst": 11,
+      "result": "L"
+    }
+  ]
 }

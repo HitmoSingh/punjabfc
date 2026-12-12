@@ -3,7 +3,7 @@
   "name": "Fc Punjab",
   "url": "https://fc-punjab1.sporteasy.net",
   "season": "2026-2027",
-  "updatedAt": "2026-12-12T15:37:16.010Z",
+  "updatedAt": "2026-12-12T15:39:59.219Z",
   "players": [
     {
       "slug": "mohit-singh",
@@ -246,6 +246,30 @@
       }
     },
     {
+      "slug": null,
+      "firstName": "Karan",
+      "lastName": "Gouss",
+      "displayName": "Karan Gouss",
+      "played": 7,
+      "wins": 4,
+      "draws": 1,
+      "losses": 2,
+      "goals": 12,
+      "assists": 7,
+      "motm": 0,
+      "rating": {
+        "avg": 6.5,
+        "max": 8,
+        "min": 5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
       "slug": "sahej-randhawa",
       "firstName": "Sahej",
       "lastName": "Singh",
@@ -318,6 +342,98 @@
       }
     },
     {
+      "slug": "muhammed-abdullah",
+      "firstName": "Muhammed",
+      "lastName": "Abdullah",
+      "displayName": "Muhammed Abdullah",
+      "played": 3,
+      "wins": 2,
+      "draws": 1,
+      "losses": 0,
+      "goals": 6,
+      "assists": 3,
+      "motm": 1,
+      "rating": {
+        "avg": 4.33,
+        "max": 6.5,
+        "min": 2.5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "jaspreet-singh",
+      "firstName": "Jassa",
+      "lastName": "Singh",
+      "displayName": "Jassa Singh",
+      "played": 2,
+      "wins": 1,
+      "draws": 0,
+      "losses": 1,
+      "goals": 0,
+      "assists": 2,
+      "motm": 0,
+      "rating": {
+        "avg": 4.75,
+        "max": 6.5,
+        "min": 3
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "luqman-muhammad",
+      "firstName": "Lokmaan",
+      "lastName": "Afridi",
+      "displayName": "Lokmaan Afridi",
+      "played": 2,
+      "wins": 2,
+      "draws": 0,
+      "losses": 0,
+      "goals": 0,
+      "assists": 0,
+      "motm": 0,
+      "rating": {
+        "avg": 2.5,
+        "max": 2.5,
+        "min": 2.5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Ajay",
+      "lastName": "Karray",
+      "displayName": "Ajay Karray",
+      "played": 1,
+      "wins": 1,
+      "draws": 0,
+      "losses": 0,
+      "goals": 1,
+      "assists": 0,
+      "motm": 0,
+      "rating": null,
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
       "slug": "gurpal-singh",
       "firstName": "Gurpal",
       "lastName": "Singh",
@@ -340,7 +456,366 @@
         "white": 0,
         "blue": 0
       }
+    },
+    {
+      "slug": null,
+      "firstName": "Ilyes",
+      "lastName": "",
+      "displayName": "Ilyes",
+      "played": 1,
+      "wins": 1,
+      "draws": 0,
+      "losses": 0,
+      "goals": 0,
+      "assists": 0,
+      "motm": 0,
+      "rating": {
+        "avg": 8,
+        "max": 8,
+        "min": 8
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Imran",
+      "lastName": "Safi",
+      "displayName": "Imran Safi",
+      "played": 1,
+      "wins": 1,
+      "draws": 0,
+      "losses": 0,
+      "goals": 0,
+      "assists": 0,
+      "motm": 0,
+      "rating": null,
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "keertis",
+      "firstName": "Keerthis",
+      "lastName": "Ganesalingam",
+      "displayName": "Keerthis Ganesalingam",
+      "played": 1,
+      "wins": 1,
+      "draws": 0,
+      "losses": 0,
+      "goals": 2,
+      "assists": 0,
+      "motm": 0,
+      "rating": {
+        "avg": 6.5,
+        "max": 6.5,
+        "min": 6.5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "rehan-mattu",
+      "firstName": "Rehan",
+      "lastName": "Afridi",
+      "displayName": "Rehan Afridi",
+      "played": 1,
+      "wins": 1,
+      "draws": 0,
+      "losses": 0,
+      "goals": 3,
+      "assists": 0,
+      "motm": 0,
+      "rating": {
+        "avg": 8,
+        "max": 8,
+        "min": 8
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
     }
   ],
-  "matches": null
+  "matches": [
+    {
+      "id": "49471409",
+      "date": "2026-08-05T18:00:00.000Z",
+      "title": "Fc Punjab - Team Keertis",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "Team Keertis",
+      "home": null,
+      "location": "Stade Léo Lagrange",
+      "played": true,
+      "scoreFor": 16,
+      "scoreAgainst": 9,
+      "result": "W"
+    },
+    {
+      "id": "50721670",
+      "date": "2026-08-23T08:00:00.000Z",
+      "title": "Fc Punjab - PARIS Zalmi",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "PARIS Zalmi",
+      "home": null,
+      "location": "Gonesse",
+      "played": true,
+      "scoreFor": 9,
+      "scoreAgainst": 8,
+      "result": "W"
+    },
+    {
+      "id": "51407186",
+      "date": "2026-08-30T08:30:00.000Z",
+      "title": "Fc Punjab - TEAM Mam’s",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "TEAM Mam’s",
+      "home": null,
+      "location": "Gonesse",
+      "played": true,
+      "scoreFor": 11,
+      "scoreAgainst": 8,
+      "result": "W"
+    },
+    {
+      "id": "52339540",
+      "date": "2026-09-06T08:30:00.000Z",
+      "title": "Fc Punjab - TEAM MERO",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "TEAM MERO",
+      "home": null,
+      "location": "Gonesse",
+      "played": true,
+      "scoreFor": 11,
+      "scoreAgainst": 4,
+      "result": "W"
+    },
+    {
+      "id": "53202115",
+      "date": "2026-09-13T08:30:00.000Z",
+      "title": "Fc Punjab - TEAM Mam’s",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "TEAM Mam’s",
+      "home": true,
+      "location": "Gonesse",
+      "played": true,
+      "scoreFor": 5,
+      "scoreAgainst": 5,
+      "result": "D"
+    },
+    {
+      "id": "54079407",
+      "date": "2026-09-20T08:00:00.000Z",
+      "title": "Fc Punjab - TEAM Mam’s",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "TEAM Mam’s",
+      "home": null,
+      "location": "Gonesse",
+      "played": false,
+      "scoreFor": null,
+      "scoreAgainst": null,
+      "result": null
+    },
+    {
+      "id": "54919215",
+      "date": "2026-10-04T08:30:00.000Z",
+      "title": "Fc Punjab - TEAM MERO",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "TEAM MERO",
+      "home": true,
+      "location": "Gonesse",
+      "played": true,
+      "scoreFor": 6,
+      "scoreAgainst": 8,
+      "result": "L"
+    },
+    {
+      "id": "55250349",
+      "date": "2026-10-11T08:00:00.000Z",
+      "title": "Fc Punjab - TEAM MERO",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "TEAM MERO",
+      "home": null,
+      "location": "Gonesse",
+      "played": true,
+      "scoreFor": 5,
+      "scoreAgainst": 1,
+      "result": "W"
+    },
+    {
+      "id": "55290559",
+      "date": "2026-10-11T09:00:00.000Z",
+      "title": "Fc Punjab - TEAM Mam’s",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "TEAM Mam’s",
+      "home": null,
+      "location": "Gonesse",
+      "played": true,
+      "scoreFor": 6,
+      "scoreAgainst": 3,
+      "result": "W"
+    },
+    {
+      "id": "55369230",
+      "date": "2026-10-18T08:00:00.000Z",
+      "title": "Fc Punjab - TEAM BALOU ( Pierrefitte )",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "TEAM BALOU ( Pierrefitte )",
+      "home": null,
+      "location": "Gonesse",
+      "played": true,
+      "scoreFor": 9,
+      "scoreAgainst": 9,
+      "result": "D"
+    },
+    {
+      "id": "55617460",
+      "date": "2026-10-25T10:00:00.000Z",
+      "title": "Fc Punjab - Fc Punjab B",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "Fc Punjab B",
+      "home": true,
+      "location": "Gonesse",
+      "played": true,
+      "scoreFor": 6,
+      "scoreAgainst": 5,
+      "result": "W"
+    },
+    {
+      "id": "55743499",
+      "date": "2026-11-01T09:00:00.000Z",
+      "title": "Fc Punjab - TEAM Yannick",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "TEAM Yannick",
+      "home": null,
+      "location": "Gonesse",
+      "played": true,
+      "scoreFor": 14,
+      "scoreAgainst": 5,
+      "result": "W"
+    },
+    {
+      "id": "56044509",
+      "date": "2026-11-08T09:00:00.000Z",
+      "title": "Fc Punjab - TEAM BALOU ( Pierrefitte )",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "TEAM BALOU ( Pierrefitte )",
+      "home": null,
+      "location": "Gonesse",
+      "played": true,
+      "scoreFor": 8,
+      "scoreAgainst": 4,
+      "result": "W"
+    },
+    {
+      "id": "56044579",
+      "date": "2026-11-11T09:00:00.000Z",
+      "title": "Fc Punjab - TEAM Yannick",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "TEAM Yannick",
+      "home": null,
+      "location": "Gonesse",
+      "played": true,
+      "scoreFor": 5,
+      "scoreAgainst": 8,
+      "result": "L"
+    },
+    {
+      "id": "56247563",
+      "date": "2026-11-15T09:00:00.000Z",
+      "title": "Fc Punjab - TEAM BALOU ( Pierrefitte )",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "TEAM BALOU ( Pierrefitte )",
+      "home": null,
+      "location": "Gonesse",
+      "played": true,
+      "scoreFor": 5,
+      "scoreAgainst": 6,
+      "result": "L"
+    },
+    {
+      "id": "56416510",
+      "date": "2026-11-22T09:00:00.000Z",
+      "title": "Fc Punjab - TEAM Mam’s",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "TEAM Mam’s",
+      "home": null,
+      "location": "Gonesse",
+      "played": false,
+      "scoreFor": null,
+      "scoreAgainst": null,
+      "result": null
+    },
+    {
+      "id": "56604979",
+      "date": "2026-11-29T10:00:00.000Z",
+      "title": "Fc Punjab - TEAM Mam’s",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "TEAM Mam’s",
+      "home": null,
+      "location": "Stains",
+      "played": true,
+      "scoreFor": 10,
+      "scoreAgainst": 9,
+      "result": "W"
+    },
+    {
+      "id": "56716967",
+      "date": "2026-12-06T10:00:00.000Z",
+      "title": "Fc Punjab - SS FC",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "SS FC",
+      "home": null,
+      "location": "Stains",
+      "played": true,
+      "scoreFor": 14,
+      "scoreAgainst": 3,
+      "result": "W"
+    },
+    {
+      "id": "56820710",
+      "date": "2026-12-13T09:00:00.000Z",
+      "title": "Calcio - Fc Punjab",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "Calcio",
+      "home": false,
+      "location": "Tremplin FOOT",
+      "played": false,
+      "scoreFor": null,
+      "scoreAgainst": null,
+      "result": null
+    }
+  ]
 }
