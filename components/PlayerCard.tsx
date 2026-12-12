@@ -12,14 +12,15 @@ export default function PlayerCard({
   player: Player
   index?: number
 }) {
+  const [first, ...rest] = player.fullName.split(" ")
+  const last = rest.join(" ")
   return (
     <motion.div
       initial={{ opacity: 0, y: 28, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.45, delay: index * 0.08 }}
-      whileHover={{ y: -4 }}
-      whileTap={{ scale: 0.99 }}
-      transition={{ duration: 0.14 }}
+      whileHover={{ y: -4, transition: { duration: 0.14 } }}
+      whileTap={{ scale: 0.99, transition: { duration: 0.14 } }}
       style={{ willChange: "transform" }}
     >
       <Link href={`/team/${player.slug}`}>
@@ -29,20 +30,22 @@ export default function PlayerCard({
               {player.number}
             </div>
 
-            <Image
-              src={player.image}
-              alt={`${player.first} ${player.last}`}
-              fill
-              className="object-contain object-bottom transition duration-300 group-hover:scale-[1.03]"
-            />
+            {player.image && (
+              <Image
+                src={player.image}
+                alt={player.fullName}
+                fill
+                className="object-contain object-bottom transition duration-300 group-hover:scale-[1.03]"
+              />
+            )}
           </div>
 
           <div className="bg-white px-6 py-5">
             <div className="text-[18px] leading-none text-[#22263a]">
-              {player.first}
+              {first}
             </div>
             <div className="mt-2 text-[28px] font-extrabold leading-none text-[#101320]">
-              {player.last}
+              {last}
             </div>
           </div>
         </div>

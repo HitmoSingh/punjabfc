@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion"
 import PlayerCard from "./PlayerCard"
-import type { players } from "@/app/data/players"
+import type { Player } from "@/app/data/players"
 
 export default function TeamSection({
   title,
