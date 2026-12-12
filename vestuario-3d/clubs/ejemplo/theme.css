@@ -1,0 +1,17 @@
+/* Colores y letra de serigrafía del club. Los nombres de color los usa toda la interfaz. */
+:root {
+  --color-fondo: #070504;
+  --color-madera: #1b110a;
+  --color-claro: #f3eadb;
+  --color-primario: #13294b;
+  --color-acento: #d9641a;
+  --color-acento-vivo: #f07c1e;
+  --color-dorado: #e2b65e;
+}
+
+/* letra de los nombres serigrafiados: Archivo (OFL) condensada */
+@font-face {
+  font-family: "Archivo Dorsal";
+  src: url("./fonts/archivo-dorsal.woff2") format("woff2");
+  font-display: block;
+}

@@ -1,0 +1,199 @@
+"use client"
+
+import Image from "next/image"
+import { useMemo, useState } from "react"
+import { useRouter } from "next/navigation"
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion"
+import { players, type Player, type PlayerPosition } from "@/app/data/players"
+
+type FilterKey = "all" | "goalkeepers" | "defenders" | "midfielders" | "forwards"
+
+const filters: { key: FilterKey; label: string }[] = [
+  { key: "all", label: "Tous" },
+  { key: "goalkeepers", label: "Gardiens de but" },
+  { key: "defenders", label: "Défenseurs" },
+  { key: "midfielders", label: "Milieux de terrain" },
+  { key: "forwards", label: "Attaquants" },
+]
+
+const groups: Record<Exclude<FilterKey, "all">, PlayerPosition[]> = {
+  goalkeepers: ["Gardien"],
+  defenders: ["Défenseur central", "Latéral droit", "Latéral gauche"],
+  midfielders: ["Milieu défensif", "Milieu relayeur", "Milieu offensif"],
+  forwards: ["Ailier droit", "Ailier gauche", "Avant-centre"],
+}
+
+function Portrait({ player, dark = false }: { player: Player; dark?: boolean }) {
+  if (player.image) {
+    return (
+      <Image
+        src={player.image}
+        alt={player.fullName}
+        fill
+        sizes="(max-width: 768px) 90vw, 400px"
+        className="object-contain object-bottom"
+      />
+    )
+  }
+  return (
+    <div className={`absolute inset-0 flex items-center justify-center ${dark ? "text-white/10" : "text-[#171b33]/10"}`}>
+      <span className="text-[140px] font-black tracking-[-0.08em]">{player.number}</span>
+    </div>
+  )
+}
+
+function StatTile({ label, value }: { label: string; value: number | string }) {
+  return (
+    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 text-center">
+      <div className="text-3xl font-black tabular-nums text-white md:text-4xl">{value}</div>
+      <div className="mt-2 text-[10px] font-bold uppercase tracking-[0.15em] text-white/50">{label}</div>
+    </div>
+  )
+}
+
+function SquadCard({ player, onClick }: { player: Player; onClick: () => void }) {
+  const names = player.fullName.split(" ")
+  return (
+    <motion.button
+      type="button"
+      onClick={onClick}
+      className="group w-full text-left"
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.99 }}
+    >
+      <div className="relative">
+        <div className="absolute inset-x-[10%] bottom-[82px] h-[150px] skew-x-[-8deg] bg-[#e7e8ea]" />
+        <div className="relative h-[290px]">
+          <Portrait player={player} />
+        </div>
+        <div className="mt-2 grid grid-cols-[auto_1fr] items-end gap-3">
+          <div className="text-[64px] font-black leading-[0.85] tracking-[-0.04em] text-[#5d7891]">{player.number}</div>
+          <div className="min-w-0 pb-1">
+            <div className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#6885a0]">{player.name}</div>
+            <div className="break-words text-[21px] font-black uppercase leading-[1] tracking-[-0.03em] text-[#171b33]">{names.slice(1).join(" ") || player.name}</div>
+            <div className="mt-2 text-[12px] font-medium text-[#6885a0]">{player.position}</div>
+          </div>
+        </div>
+      </div>
+    </motion.button>
+  )
+}
+
+export default function TeamExperience({ selectedSlug }: { selectedSlug: string | null }) {
+  const router = useRouter()
+  const [filter, setFilter] = useState<FilterKey>("all")
+  const filteredPlayers = useMemo(
+    () => filter === "all" ? players : players.filter((p) => groups[filter].includes(p.position)),
+    [filter]
+  )
+  const selectedPlayer = players.find((p) => p.slug === selectedSlug) ?? null
+  const openPlayer = (slug: string) => router.push(`/team/${slug}`)
+  const closePlayer = () => router.push("/team")
+
+  return (
+    <LayoutGroup id="team-layout-shared">
+      <main className="min-h-screen bg-[#f1f1f1] text-[#161a31]">
+        <motion.div
+          animate={{ opacity: selectedPlayer ? 0.14 : 1, scale: selectedPlayer ? 0.985 : 1 }}
+          transition={{ duration: 0.2 }}
+          className={selectedPlayer ? "pointer-events-none select-none" : ""}
+        >
+          <section className="px-6 pb-20 pt-28 md:px-12 xl:px-24">
+            <div className="mx-auto max-w-[1500px]">
+              <h1 className="text-[56px] font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#171b33] md:text-[84px]">Effectif</h1>
+              <div className="mt-6 text-[32px] font-black uppercase tracking-[-0.03em] text-[#171b33] md:text-[52px]">2026/27</div>
+              <div className="mt-12 flex flex-wrap gap-8 border-b border-[#d6d8dd] pb-4">
+                {filters.map((item) => (
+                  <button
+                    key={item.key}
+                    onClick={() => setFilter(item.key)}
+                    type="button"
+                    className={`relative pb-3 text-[14px] font-black uppercase tracking-[0.06em] transition ${filter === item.key ? "text-[#171b33]" : "text-[#6885a0]"}`}
+                  >
+                    {item.label}
+                    {filter === item.key && <motion.div layoutId="team-filter-underline" className="absolute bottom-0 left-0 h-[3px] w-full bg-[#171b33]" />}
+                  </button>
+                ))}
+              </div>
+              <div className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {filteredPlayers.map((player) => <SquadCard key={player.slug} player={player} onClick={() => openPlayer(player.slug)} />)}
+              </div>
+            </div>
+          </section>
+        </motion.div>
+
+        <AnimatePresence mode="wait">
+          {selectedPlayer && (
+            <motion.section
+              key={selectedPlayer.slug}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-40 overflow-y-auto bg-[radial-gradient(circle_at_top,rgba(26,150,210,0.14),transparent_25%),linear-gradient(180deg,#07111a,#07111a)] pt-[118px] text-white"
+            >
+              <div className="mx-auto max-w-[1680px] px-5 pb-10 pt-2 md:px-8">
+                <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
+                  <button onClick={closePlayer} type="button" className="text-[14px] font-semibold text-white/75 transition hover:text-white">← Retour effectif</button>
+                  <span className="text-right text-[12px] uppercase tracking-[0.12em] text-white/55">{selectedPlayer.fullName} / Statistiques</span>
+                </div>
+                <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1fr]">
+                  <div className="grid gap-5 sm:grid-cols-[100px_1fr]">
+                    <div className="text-[100px] font-black leading-none tracking-[-0.06em] md:text-[120px]">{selectedPlayer.number}</div>
+                    <div>
+                      <div className="relative h-[350px] md:h-[440px]"><Portrait player={selectedPlayer} dark /></div>
+                      <h2 className="mt-5 break-words text-[42px] font-black uppercase leading-[0.95] tracking-[-0.04em] md:text-[60px]">{selectedPlayer.fullName}</h2>
+                      <div className="mt-4 text-[24px] font-black uppercase text-[#f2a321]">{selectedPlayer.position}</div>
+                      {selectedPlayer.captain && <div className="mt-2 text-sm font-bold uppercase tracking-widest text-[#f2a321]">Capitaine</div>}
+                      <div className="mt-6 space-y-2 text-[15px] text-white/70">
+                        <p>Pied fort : <span className="text-white">{selectedPlayer.foot ?? "Non renseigné"}</span></p>
+                        <p>Taille : <span className="text-white">{selectedPlayer.height ? `${selectedPlayer.height} cm` : "Non renseignée"}</span></p>
+                        {selectedPlayer.birth && <p>Date de naissance : <span className="text-white">{selectedPlayer.birth}</span></p>}
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="mb-5 text-xl font-black uppercase tracking-wide">Statistiques {selectedPlayer.stats?.season ?? "2025/2026"}</h3>
+                    {selectedPlayer.stats ? (
+                      <>
+                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                          <StatTile label="Matchs joués" value={selectedPlayer.stats.played} />
+                          <StatTile label="Buts" value={selectedPlayer.stats.goals} />
+                          <StatTile label="Passes décisives" value={selectedPlayer.stats.assists} />
+                          <StatTile label="Victoires" value={selectedPlayer.stats.wins} />
+                          <StatTile label="Nuls" value={selectedPlayer.stats.draws} />
+                          <StatTile label="Défaites" value={selectedPlayer.stats.losses} />
+                          <StatTile label="Homme du match" value={selectedPlayer.stats.motm} />
+                          <StatTile label="Note moyenne" value={selectedPlayer.stats.avg.toFixed(1)} />
+                        </div>
+                        <p className="mt-5 text-xs text-white/40">Données SportEasy, saison 2025/2026. Les statistiques non disponibles ne sont pas estimées.</p>
+                      </>
+                    ) : (
+                      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-white/65">Aucune statistique disponible pour la saison 2025/2026.</div>
+                    )}
+                  </div>
+                </div>
+                <div className="mt-10 border-t border-white/10 pt-6">
+                  <div className="flex gap-3 overflow-x-auto pb-3">
+                    {players.map((player) => (
+                      <button
+                        type="button"
+                        key={player.slug}
+                        onClick={() => openPlayer(player.slug)}
+                        aria-label={`Voir ${player.fullName}`}
+                        className={`relative h-[90px] w-[76px] shrink-0 overflow-hidden rounded-t-lg border transition ${player.slug === selectedPlayer.slug ? "border-white/50 bg-white/15" : "border-white/10 bg-white/5 opacity-60 hover:opacity-100"}`}
+                      >
+                        <Portrait player={player} dark />
+                        <span className="absolute bottom-1 left-1 rounded bg-black/60 px-1 text-[11px] font-bold text-white">{player.number}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.section>
+          )}
+        </AnimatePresence>
+      </main>
+    </LayoutGroup>
+  )
+}

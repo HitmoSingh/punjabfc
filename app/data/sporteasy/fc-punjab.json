@@ -1,0 +1,346 @@
+{
+  "team": "fc-punjab",
+  "name": "Fc Punjab",
+  "url": "https://fc-punjab1.sporteasy.net",
+  "season": "2026-2027",
+  "updatedAt": "2026-12-12T15:37:16.010Z",
+  "players": [
+    {
+      "slug": "mohit-singh",
+      "firstName": "Mohit",
+      "lastName": "Singh",
+      "displayName": "Mohit Singh",
+      "played": 17,
+      "wins": 11,
+      "draws": 2,
+      "losses": 3,
+      "goals": 23,
+      "assists": 31,
+      "motm": 0,
+      "rating": {
+        "avg": 5.64,
+        "max": 7.3,
+        "min": 2.5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "karnpreet-singh",
+      "firstName": "Karn",
+      "lastName": "Singh",
+      "displayName": "Karn Singh",
+      "played": 16,
+      "wins": 10,
+      "draws": 1,
+      "losses": 3,
+      "goals": 0,
+      "assists": 1,
+      "motm": 0,
+      "rating": {
+        "avg": 5.74,
+        "max": 7.5,
+        "min": 3.5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "sohab-sheikh",
+      "firstName": "Sohab",
+      "lastName": "Sheikh",
+      "displayName": "Sohab Sheikh",
+      "played": 16,
+      "wins": 10,
+      "draws": 2,
+      "losses": 2,
+      "goals": 6,
+      "assists": 6,
+      "motm": 0,
+      "rating": {
+        "avg": 5.02,
+        "max": 6.5,
+        "min": 2.5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "gurnavdeep-singh",
+      "firstName": "Gurnav",
+      "lastName": "Singh",
+      "displayName": "Gurnav Singh",
+      "played": 14,
+      "wins": 9,
+      "draws": 2,
+      "losses": 2,
+      "goals": 6,
+      "assists": 13,
+      "motm": 0,
+      "rating": {
+        "avg": 5.09,
+        "max": 8,
+        "min": 2
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "sukhdeep-shergill",
+      "firstName": "Sukha",
+      "lastName": "Shergill",
+      "displayName": "Sukha Shergill",
+      "played": 14,
+      "wins": 9,
+      "draws": 2,
+      "losses": 2,
+      "goals": 19,
+      "assists": 13,
+      "motm": 2,
+      "rating": {
+        "avg": 5.92,
+        "max": 8,
+        "min": 1
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "kenny-virk",
+      "firstName": "Kenny",
+      "lastName": "Virk",
+      "displayName": "Kenny Virk",
+      "played": 13,
+      "wins": 8,
+      "draws": 1,
+      "losses": 2,
+      "goals": 4,
+      "assists": 15,
+      "motm": 0,
+      "rating": {
+        "avg": 5.56,
+        "max": 7.5,
+        "min": 2
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "gurdit-sandhu",
+      "firstName": "Gurdit",
+      "lastName": "Sandhu",
+      "displayName": "Gurdit Sandhu",
+      "played": 12,
+      "wins": 9,
+      "draws": 1,
+      "losses": 2,
+      "goals": 16,
+      "assists": 3,
+      "motm": 0,
+      "rating": {
+        "avg": 5.07,
+        "max": 8,
+        "min": 2.5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "harmandeep-shergill",
+      "firstName": "Harman",
+      "lastName": "Shergill",
+      "displayName": "Harman Shergill",
+      "played": 12,
+      "wins": 7,
+      "draws": 2,
+      "losses": 1,
+      "goals": 6,
+      "assists": 1,
+      "motm": 0,
+      "rating": {
+        "avg": 5.09,
+        "max": 8,
+        "min": 3
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Guptfauj",
+      "lastName": "Singh",
+      "displayName": "Guptfauj Singh",
+      "played": 10,
+      "wins": 6,
+      "draws": 2,
+      "losses": 1,
+      "goals": 14,
+      "assists": 5,
+      "motm": 0,
+      "rating": {
+        "avg": 4.91,
+        "max": 6.3,
+        "min": 3
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Mickael",
+      "lastName": "Lis",
+      "displayName": "Mickael Lis",
+      "played": 10,
+      "wins": 6,
+      "draws": 1,
+      "losses": 2,
+      "goals": 9,
+      "assists": 0,
+      "motm": 0,
+      "rating": {
+        "avg": 6.13,
+        "max": 8,
+        "min": 5.3
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "sahej-randhawa",
+      "firstName": "Sahej",
+      "lastName": "Singh",
+      "displayName": "Sahej Singh",
+      "played": 7,
+      "wins": 4,
+      "draws": 1,
+      "losses": 1,
+      "goals": 9,
+      "assists": 2,
+      "motm": 0,
+      "rating": {
+        "avg": 5.36,
+        "max": 8.5,
+        "min": 3.5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "sanjeet-singh",
+      "firstName": "Sanjeet",
+      "lastName": "Singh",
+      "displayName": "Sanjeet Singh",
+      "played": 7,
+      "wins": 3,
+      "draws": 0,
+      "losses": 2,
+      "goals": 1,
+      "assists": 1,
+      "motm": 2,
+      "rating": {
+        "avg": 6.84,
+        "max": 9,
+        "min": 5.5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "bhupinder-shergill",
+      "firstName": "Bhupinder",
+      "lastName": "Shergill",
+      "displayName": "Bhupinder Shergill",
+      "played": 6,
+      "wins": 5,
+      "draws": 1,
+      "losses": 0,
+      "goals": 0,
+      "assists": 1,
+      "motm": 0,
+      "rating": {
+        "avg": 3.33,
+        "max": 5.5,
+        "min": 1.5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "gurpal-singh",
+      "firstName": "Gurpal",
+      "lastName": "Singh",
+      "displayName": "Gurpal Singh",
+      "played": 1,
+      "wins": 0,
+      "draws": 0,
+      "losses": 1,
+      "goals": 0,
+      "assists": 0,
+      "motm": 0,
+      "rating": {
+        "avg": 4.8,
+        "max": 4.8,
+        "min": 4.8
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    }
+  ],
+  "matches": null
+}

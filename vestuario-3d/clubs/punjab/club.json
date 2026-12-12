@@ -1,0 +1,193 @@
+{
+  "id": "punjab",
+  "site": "https://fcpunjab.club",
+  "season": "2025/26",
+  "name": "Punjab F.C.",
+  "of": "du Punjab F.C.",
+  "siteName": "Le vestiaire du Punjab F.C. en 3D",
+  "description": "Entrez dans le vestiaire : les maillots du Punjab F.C. {season} en 3D, un par joueur.",
+  "competition": "Paris",
+  "stadium": "Paris",
+  "crest": {
+    "src": "/escudo/punjab.png",
+    "width": 1200,
+    "height": 1133,
+    "alt": "Écusson du Punjab F.C."
+  },
+  "wordmark": {
+    "src": "/escudo/punjab-logotipo.svg",
+    "width": 788,
+    "height": 100
+  },
+  "copyright": "© 2026 · Punjab F.C. · Paris",
+    "ticker": [
+    "Punjab F.C.",
+    "Effectif {season}",
+    "315 buts en 2025/26",
+    "61 % de victoires",
+    "14 trophées",
+    "Punjab to Paris",
+    "Pride. Identity. Heritage."
+  ],
+  "lettering": {
+    "font": "Punjab Flocage",
+    "numbers": "png",
+    "layout": "line",
+    "refPpm": 1281.3,
+    "nameSize": 68.2,
+    "nameStroke": 0,
+    "nameCentre": 245.5,
+    "cap": 0.7109,
+    "numberHeight": 253,
+    "numberCentre": 442,
+    "digitGap": 38,
+    "digitUnits": 760,
+    "maxName": 12,
+    "maxNumber": 2,
+    "fonts": [
+      {
+        "family": "Punjab Flocage",
+        "file": "og/PunjabFlocage.ttf",
+        "advances": "og/punjab-flocage-advances.json",
+        "web": "fonts/punjab-flocage.woff",
+        "source": {
+          "file": "Roboto[wdth,wght].ttf (OFL), voir tools/punjab/font.py",
+          "axes": {
+            "wdth": 88,
+            "wght": 720
+          }
+        }
+      }
+    ],
+    "allowed": "A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ0-9 .'\\-"
+  },
+  "store": {
+    "domain": "fcpunjab.club",
+    "product": "/contact",
+    "cart": "/contact",
+    "properties": {
+      "sujet": "Maillot {number} | {name}"
+    },
+    "sizes": [
+      {
+        "label": "S",
+        "variant": "S"
+      },
+      {
+        "label": "M",
+        "variant": "M"
+      },
+      {
+        "label": "L",
+        "variant": "L"
+      },
+      {
+        "label": "XL",
+        "variant": "XL"
+      },
+      {
+        "label": "XXL",
+        "variant": "XXL"
+      }
+    ],
+    "defaultSize": "M"
+  },
+  "room": {
+    "background": "#05070b",
+    "slats": {
+      "dark": [
+        52,
+        31,
+        19
+      ],
+      "mid": [
+        70,
+        42,
+        25
+      ],
+      "grain": [
+        "20,10,5",
+        "120,78,48"
+      ],
+      "groove": "#080503",
+      "tint": "#6e625a"
+    },
+    "glow": [
+      [
+        255,
+        196,
+        128
+      ],
+      [
+        255,
+        170,
+        100
+      ],
+      [
+        255,
+        150,
+        80
+      ]
+    ],
+    "led": [
+      1.5,
+      0.95,
+      0.5
+    ],
+    "trim": "#1b110a",
+    "bench": "#2c1b10",
+    "seat": "#1a1a1f",
+    "metal": "#c79a5b",
+    "floor": "#0d0907",
+    "hemisphere": [
+      "#ffe9d4",
+      "#1a0f08"
+    ],
+    "key": "#fff3e4",
+    "fill": "#bfd2ff",
+    "warm": "#ffb070",
+    "dim": "#060403",
+    "rail": "#d8d2c8",
+    "hanger": "#9a6a3a",
+    "towels": [
+      "#f5f7fb",
+      "#f2a321",
+      "#1a1a1f"
+    ],
+    "tag": {
+      "face": [
+        "#e8c98a",
+        "#8f6a30"
+      ],
+      "ink": "#2b1c0a",
+      "edge": "#b98b45",
+      "captain": [
+        "#ffd36b",
+        "#f2a321"
+      ],
+      "captainInk": "#05070b"
+    }
+  },
+  "og": {
+    "glow": [
+      "#3a2a08",
+      "#14110a",
+      "#05070b"
+    ],
+    "band": "#1a1a1f",
+    "text": "#f5f7fb",
+    "gold": "#f2a321",
+    "footer": "Vestiaire 3D · Punjab F.C. · Paris",
+    "wordmarkWidth": 232
+  },
+  "callup": {
+    "cheer": "Allez Punjab !",
+    "next": {
+      "rival": "Adversaire",
+      "jornada": "12",
+      "fecha": "Dim 14 déc",
+      "campo": "Paris",
+      "casa": true
+    }
+  }
+}

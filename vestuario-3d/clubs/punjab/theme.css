@@ -1,0 +1,17 @@
+/* Couleurs de l'interface, alignées sur le site Punjab F.C. (app/globals.css). */
+:root {
+  --color-fondo: #05070b;
+  --color-madera: #10141d;
+  --color-claro: #f5f7fb;
+  --color-primario: #f2a321;
+  --color-acento: #1a1a1f;
+  --color-acento-vivo: #f6b51c;
+  --color-dorado: #f2a321;
+}
+
+/* lettre du nom floqué : Roboto (OFL) réglée sur le « PUNJAB F.C. » du maillot (tools/punjab/font.py) */
+@font-face {
+  font-family: "Punjab Flocage";
+  src: url("./fonts/punjab-flocage.woff") format("woff");
+  font-display: block;
+}

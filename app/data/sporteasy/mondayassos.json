@@ -1,0 +1,314 @@
+{
+  "team": "mondayassos",
+  "name": "MondayAssos",
+  "url": "https://punjab-fc-mondayassos.sporteasy.net",
+  "season": "2026-2027",
+  "updatedAt": "2026-12-12T15:37:16.010Z",
+  "players": [
+    {
+      "slug": null,
+      "firstName": "Mickael",
+      "lastName": "Lis",
+      "displayName": "Mickael Lis",
+      "played": 10,
+      "wins": 7,
+      "draws": 0,
+      "losses": 3,
+      "goals": 10,
+      "assists": 9,
+      "motm": 0,
+      "rating": {
+        "avg": 6.86,
+        "max": 8,
+        "min": 6
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "mohit-singh",
+      "firstName": "Mohit",
+      "lastName": "Singh",
+      "displayName": "Mohit Singh",
+      "played": 10,
+      "wins": 7,
+      "draws": 0,
+      "losses": 3,
+      "goals": 9,
+      "assists": 18,
+      "motm": 0,
+      "rating": null,
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "karnpreet-singh",
+      "firstName": "Karn",
+      "lastName": "Singh",
+      "displayName": "Karn Singh",
+      "played": 9,
+      "wins": 6,
+      "draws": 0,
+      "losses": 3,
+      "goals": 0,
+      "assists": 1,
+      "motm": 0,
+      "rating": {
+        "avg": 7.33,
+        "max": 9,
+        "min": 5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "sohab-sheikh",
+      "firstName": "Sohab",
+      "lastName": "Sheikh",
+      "displayName": "Sohab Sheikh",
+      "played": 9,
+      "wins": 6,
+      "draws": 0,
+      "losses": 3,
+      "goals": 5,
+      "assists": 5,
+      "motm": 0,
+      "rating": {
+        "avg": 6.33,
+        "max": 7,
+        "min": 4
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Rayan",
+      "lastName": "Mohamdi",
+      "displayName": "Rayan Mohamdi",
+      "played": 8,
+      "wins": 6,
+      "draws": 0,
+      "losses": 2,
+      "goals": 13,
+      "assists": 6,
+      "motm": 1,
+      "rating": {
+        "avg": 7.4,
+        "max": 9,
+        "min": 5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Zishan",
+      "lastName": "Amjad",
+      "displayName": "Zishan Amjad",
+      "played": 8,
+      "wins": 6,
+      "draws": 0,
+      "losses": 2,
+      "goals": 4,
+      "assists": 7,
+      "motm": 0,
+      "rating": {
+        "avg": 7.17,
+        "max": 8,
+        "min": 6
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "gurnavdeep-singh",
+      "firstName": "Gurnav",
+      "lastName": "Singh",
+      "displayName": "Gurnav Singh",
+      "played": 7,
+      "wins": 4,
+      "draws": 0,
+      "losses": 3,
+      "goals": 0,
+      "assists": 2,
+      "motm": 0,
+      "rating": {
+        "avg": 6.6,
+        "max": 7,
+        "min": 6
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Guptfauj",
+      "lastName": "Singh",
+      "displayName": "Guptfauj Singh",
+      "played": 5,
+      "wins": 4,
+      "draws": 0,
+      "losses": 1,
+      "goals": 7,
+      "assists": 0,
+      "motm": 0,
+      "rating": {
+        "avg": 5.67,
+        "max": 7,
+        "min": 5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Medhi",
+      "lastName": "Ben Hamoudi",
+      "displayName": "Medhi Ben Hamoudi",
+      "played": 2,
+      "wins": 1,
+      "draws": 0,
+      "losses": 1,
+      "goals": 0,
+      "assists": 1,
+      "motm": 0,
+      "rating": null,
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Rajeeb",
+      "lastName": "Rayammara",
+      "displayName": "Rajeeb Rayammara",
+      "played": 2,
+      "wins": 2,
+      "draws": 0,
+      "losses": 0,
+      "goals": 0,
+      "assists": 0,
+      "motm": 0,
+      "rating": {
+        "avg": 5,
+        "max": 5,
+        "min": 5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Awais",
+      "lastName": "Khan",
+      "displayName": "Awais Khan",
+      "played": 1,
+      "wins": 1,
+      "draws": 0,
+      "losses": 0,
+      "goals": 0,
+      "assists": 0,
+      "motm": 0,
+      "rating": {
+        "avg": 6,
+        "max": 6,
+        "min": 6
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "muhammed-abdullah",
+      "firstName": "Muhammed",
+      "lastName": "Abdullah",
+      "displayName": "Muhammed Abdullah",
+      "played": 1,
+      "wins": 0,
+      "draws": 0,
+      "losses": 1,
+      "goals": 0,
+      "assists": 0,
+      "motm": 0,
+      "rating": {
+        "avg": 7,
+        "max": 7,
+        "min": 7
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "sukhdeep-shergill",
+      "firstName": "Sukha",
+      "lastName": "Shergill",
+      "displayName": "Sukha Shergill",
+      "played": 1,
+      "wins": 1,
+      "draws": 0,
+      "losses": 0,
+      "goals": 2,
+      "assists": 3,
+      "motm": 0,
+      "rating": {
+        "avg": 8,
+        "max": 8,
+        "min": 8
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    }
+  ],
+  "matches": null
+}

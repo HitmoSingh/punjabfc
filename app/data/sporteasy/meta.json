@@ -1,0 +1,33 @@
+{
+  "lastRun": "2026-12-12T15:37:16.010Z",
+  "ok": true,
+  "teams": {
+    "fc-punjab": {
+      "lastSuccess": "2026-12-12T15:37:16.010Z",
+      "error": null,
+      "warnings": [
+        "calendrier non mis à jour : lien iCal du calendrier introuvable (renseigner SPORTEASY_ICAL_FC_PUNJAB dans .env.local)"
+      ],
+      "unmatched": [
+        "Guptfauj Singh",
+        "Mickael Lis"
+      ]
+    },
+    "mondayassos": {
+      "lastSuccess": "2026-12-12T15:37:16.010Z",
+      "error": null,
+      "warnings": [
+        "calendrier non mis à jour : lien iCal du calendrier introuvable (renseigner SPORTEASY_ICAL_MONDAYASSOS dans .env.local)"
+      ],
+      "unmatched": [
+        "Mickael Lis",
+        "Rayan Mohamdi",
+        "Zishan Amjad",
+        "Guptfauj Singh",
+        "Medhi Ben Hamoudi",
+        "Rajeeb Rayammara",
+        "Awais Khan"
+      ]
+    }
+  }
+}

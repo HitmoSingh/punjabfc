@@ -1,0 +1,39 @@
+{
+  "name": "fc-punjab-next",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "vestiaire": "bash scripts/build-vestiaire.sh",
+    "sporteasy": "tsx scripts/sporteasy/index.ts",
+    "sporteasy:schedule": "bash scripts/sporteasy/install-schedule.sh"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "framer-motion": "^12.38.0",
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.8",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "swiper": "^12.1.3",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.3",
+    "@types/node": "^22.14.1",
+    "@types/react": "^19.1.1",
+    "@types/react-dom": "^19.1.2",
+    "@types/three": "^0.187.0",
+    "eslint": "^9.23.0",
+    "eslint-config-next": "15.3.0",
+    "exceljs": "^4.4.0",
+    "playwright": "^1.66.0",
+    "tailwindcss": "^4.1.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5.8.2"
+  }
+}

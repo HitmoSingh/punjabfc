@@ -41,3 +41,13 @@ Then open `http://localhost:3000`
 # punjabfc
 # punjabfc
 # punjabfc
+
+## Vestiaire 3D
+
+Le vestiaire 3D (maillots des joueurs en 3D) est un projet Astro rangé dans `vestuario-3d/`. Il est compilé dans `public/vestiaire` et s'affiche sur `/maillots` (sous le menu) et sur `/vestiaire` (plein écran).
+
+```bash
+npm run vestiaire   # à relancer après chaque changement d'effectif, de stats ou de maillot
+```
+
+Il faut Node 22 ou plus. Effectif, stats, textes et maillots : voir `vestuario-3d/PUNJAB.md`.

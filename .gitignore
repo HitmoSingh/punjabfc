@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.env*
+
+# Robot SportEasy
+.sporteasy-debug/
+app/data/sporteasy/*.tmp
+!.env.example
