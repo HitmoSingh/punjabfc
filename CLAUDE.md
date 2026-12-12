@@ -53,11 +53,13 @@ Nom, Prénom, Matchs joués, Matchs gagnés, Matchs nuls, Matchs perdus, Buts, P
 - Noms différents entre SportEasy et `players.ts` (Keerthis/Keertis, Sukha/Sukhdeep, Rehan Afridi/Mattu…) → table de correspondance.
 - Joueurs SportEasy absents de `players.ts` (Guptfauj, Karan Gouss, Mickael Lis…). **À décider** : SportEasy fait foi pour l'effectif, ou le site garde sa liste.
 
-### État (12/12/2026)
-Robot écrit : `scripts/sporteasy/` (`index.ts` robot, `parse-export.ts` lecture xlsx, `ical.ts` calendrier, `aliases.ts` correspondance des noms, `types.ts` format des données). Sortie : `app/data/sporteasy/{fc-punjab,mondayassos,meta}.json`.
-- `npm run sporteasy` (options `--headed`, `--debug` → `.sporteasy-debug/`, `--from-files <dossier>` sans connexion).
-- `npm run sporteasy:schedule` installe la tâche launchd (8 h et 23 h 30), `-- --remove` la retire.
-- Testé hors ligne sur un vrai export Fc Punjab. **Pas encore testé en ligne** (pas d'identifiants) : sélecteurs de connexion, bouton Exporter et lien iCal à vérifier au premier lancement avec `--headed --debug`. Format des intitulés iCal (score, ordre des équipes) supposé, à confirmer.
+### État (12/12/2026) : robot fonctionnel, testé en ligne
+Code : `scripts/sporteasy/` (`index.ts` robot, `parse-export.ts` lecture xlsx, `aliases.ts` correspondance des noms, `types.ts` format des données). Sortie : `app/data/sporteasy/{fc-punjab,mondayassos,meta}.json`. Échantillons d'export : `data/sporteasy-samples/`.
+- `npm run sporteasy` (options `--headed`, `--debug` → `.sporteasy-debug/`, `--from-files <dossier>` sans connexion). ~1 min.
+- `npm run sporteasy:schedule` installe la tâche launchd (8 h et 23 h 30), `-- --remove` la retire. Installée le 12/12/2026 (testée). Journal : `~/Library/Logs/punjab-sporteasy.log`.
+- Stats joueurs : export Excel, après avoir mis le filtre « Filtrer par » sur **« Tous les rôles »** (par défaut « Joueur » → `role_3`, il manque des joueurs). Le bouton d'export est une icône sans texte : repérée par XPath (dernier bouton avant `#StatsTable`).
+- Matchs et scores : **API JSON interne** `api.sporteasy.net/v2.1/teams/<id>/events/?month=&year=&web=1`, appelée avec la session du robot (pas d'iCal). IDs : Fc Punjab 3393189, MondayAssos 4117626. Saisons : `/teams/<id>/seasons/`, prendre `current: true` (les `slug_name` sont trompeurs).
+- Certains matchs passés n'ont pas de score saisi dans SportEasy (`played: false`).
 - « Lokmaan Afridi » = `luqman-muhammad` : correspondance supposée, à confirmer.
 
 ### Plan
@@ -66,15 +68,13 @@ Robot écrit : `scripts/sporteasy/` (`index.ts` robot, `parse-export.ts` lecture
 3. D'abord en local (tâche planifiée macOS), puis GitHub Actions quand le projet sera sur GitHub privé + Vercel.
 4. Le robot ne casse jamais le site : en cas d'échec, il garde les dernières données valides et prévient.
 
-## À faire ensuite : page Statistiques
-Une page par équipe (Fc Punjab, MondayAssos), dans le style du site, en anglais, alimentée par les données SportEasy. Reprendre les blocs de l'onglet « Stats équipe » de SportEasy :
-- bilan : matchs joués, victoires, nuls, défaites (anneaux) ;
-- buts marqués et encaissés (donut) ;
-- nombre de matchs selon l'écart de score (histogramme, rouge si négatif, vert si positif) ;
-- score moyen marqué et encaissé ;
-- 10 derniers matchs (pastilles V/N/D) ;
-- meilleures et pires séries (victoires, sans défaite, défaites, sans victoire), avec leurs dates ;
-- classement des joueurs : buts, passes, star du match, notes.
+## Page Statistiques (faite le 12/12/2026)
+`/stats` → `/stats/fc-punjab` et `/stats/mondayassos` (lien « Stats » dans la barre de navigation). Lit `app/data/sporteasy/*.json` au moment de la compilation : après un passage du robot, il faut recompiler ou redéployer pour mettre la page à jour.
+- `app/stats/lib.ts` : calculs (bilan, écarts de score, séries, meneurs). `charts.tsx` : graphiques (client). `colors.ts` : couleurs des graphiques.
+- Les couleurs sont dans `colors.ts`, pas dans `charts.tsx` : une constante exportée d'un fichier `"use client"` arrive vide dans une page serveur.
+- Couleurs validées pour le daltonisme : victoire `#1aa39a` (vert bleuté, pas vert pur), défaite `#e5534b`, buts marqués `#cf8516`, encaissés `#5b7cfa`. La couleur est toujours doublée par les lettres W/D/L ou des libellés.
+- Matchs passés sans score saisi : non comptés, signalés sous le tableau des résultats.
+- « Best avg rating » : joueurs avec au moins 7 matchs joués (`MIN_MATCHES_FOR_RATING` dans `app/stats/[team]/page.tsx`).
 
 ## Autres idées en attente
 Home : prochain match et compte à rebours (iCal), derniers résultats, meilleurs buteurs, section DFT, fil Instagram, logos partenaires, vrai formulaire « Rejoindre le club ». Page Achievements : remplacer les trophées fictifs par les 14 vrais (post Instagram « trophy theatre » du 14/09/2026). Effectif : passer en anglais.

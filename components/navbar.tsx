@@ -11,6 +11,7 @@ const navLinks = [
   { label: "Home", href: "/" },
   { label: "Achievements", href: "/achievements" },
   { label: "The Team", href: "/team" },
+  { label: "Stats", href: "/stats" },
   { label: "Vestiaire 3D", href: "/maillots" },
   { label: "Our Story", href: "/story" },
   { label: "Contact", href: "/contact" },

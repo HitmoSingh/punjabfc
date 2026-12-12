@@ -1,13 +1,11 @@
 {
-  "lastRun": "2026-12-12T15:39:59.219Z",
+  "lastRun": "2026-12-12T15:44:17.505Z",
   "ok": true,
   "teams": {
     "fc-punjab": {
-      "lastSuccess": "2026-12-12T15:39:59.219Z",
+      "lastSuccess": "2026-12-12T15:44:17.505Z",
       "error": null,
-      "warnings": [
-        "mode --from-files : calendrier non mis à jour"
-      ],
+      "warnings": [],
       "unmatched": [
         "Guptfauj Singh",
         "Mickael Lis",
@@ -18,11 +16,9 @@
       ]
     },
     "mondayassos": {
-      "lastSuccess": "2026-12-12T15:39:59.219Z",
+      "lastSuccess": "2026-12-12T15:44:17.505Z",
       "error": null,
-      "warnings": [
-        "mode --from-files : calendrier non mis à jour"
-      ],
+      "warnings": [],
       "unmatched": [
         "Mickael Lis",
         "Rayan Mohamdi",
