@@ -1,15 +1,15 @@
 
 export type PlayerPosition =
-  | "Gardien"
-  | "Défenseur central"
-  | "Latéral droit"
-  | "Latéral gauche"
-  | "Milieu défensif"
-  | "Milieu relayeur"
-  | "Milieu offensif"
-  | "Ailier droit"
-  | "Ailier gauche"
-  | "Avant-centre"
+  | "Goalkeeper"
+  | "Centre-back"
+  | "Right-back"
+  | "Left-back"
+  | "Defensive midfielder"
+  | "Central midfielder"
+  | "Attacking midfielder"
+  | "Right winger"
+  | "Left winger"
+  | "Striker"
 
 export type PlayerStats = {
   season: string
@@ -34,11 +34,11 @@ export type Player = {
   size: string
   position: PlayerPosition
   captain: boolean
-  foot: "Droit" | "Gauche" | "Ambidextre" | null
+  foot: "Right" | "Left" | "Both" | null
   birth: string | null
   height: number | null
   bio: string
-  status: "Actif" | "Blessé" | "En attente"
+  status: "Active" | "Injured" | "Pending"
   image: string | null
   stats: PlayerStats | null
 }
@@ -53,13 +53,13 @@ export const players: Player[] = [
     fullName: "Karnpreet Singh",
     number: 1,
     size: "M",
-    position: "Gardien",
+    position: "Goalkeeper",
     captain: false,
-    foot: "Droit",
+    foot: "Right",
     birth: null,
     height: 163,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/karn.png",
     stats: {
       season: SEASON,
@@ -82,13 +82,13 @@ export const players: Player[] = [
     fullName: "Sanjeet Singh",
     number: 2,
     size: "L",
-    position: "Défenseur central",
+    position: "Centre-back",
     captain: false,
-    foot: "Droit",
+    foot: "Right",
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/sunny.png",
     stats: {
       season: SEASON,
@@ -111,13 +111,13 @@ export const players: Player[] = [
     fullName: "Muhammed Abdullah",
     number: 3,
     size: "L",
-    position: "Défenseur central",
+    position: "Centre-back",
     captain: false,
-    foot: "Droit",
+    foot: "Right",
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/muhammad.png",
     stats: null,
   },
@@ -128,13 +128,13 @@ export const players: Player[] = [
     fullName: "Harmandeep Shergill",
     number: 4,
     size: "M",
-    position: "Latéral gauche",
+    position: "Left-back",
     captain: false,
-    foot: "Droit",
+    foot: "Right",
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/harman.png",
     stats: {
       season: SEASON,
@@ -157,13 +157,13 @@ export const players: Player[] = [
     fullName: "Sohab Sheikh",
     number: 5,
     size: "XL",
-    position: "Latéral droit",
+    position: "Right-back",
     captain: false,
-    foot: "Droit",
+    foot: "Right",
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/sebi.png",
     stats: {
       season: SEASON,
@@ -186,13 +186,13 @@ export const players: Player[] = [
     fullName: "Bhavkirat Virk",
     number: 6,
     size: "M",
-    position: "Défenseur central",
+    position: "Centre-back",
     captain: false,
     foot: null,
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/kenny.png",
     stats: {
       season: SEASON,
@@ -215,13 +215,13 @@ export const players: Player[] = [
     fullName: "Mohit Singh",
     number: 7,
     size: "L",
-    position: "Milieu relayeur",
+    position: "Central midfielder",
     captain: true,
-    foot: "Droit",
+    foot: "Right",
     birth: null,
     height: 188,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/mohit.png",
     stats: {
       season: SEASON,
@@ -244,13 +244,13 @@ export const players: Player[] = [
     fullName: "Keertis",
     number: 8,
     size: "L",
-    position: "Milieu relayeur",
+    position: "Central midfielder",
     captain: false,
-    foot: "Droit",
+    foot: "Right",
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/keertis.png",
     stats: null,
   },
@@ -261,13 +261,13 @@ export const players: Player[] = [
     fullName: "Gurdit Sandhu",
     number: 9,
     size: "M",
-    position: "Avant-centre",
+    position: "Striker",
     captain: false,
-    foot: "Gauche",
+    foot: "Left",
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/gurdit.png",
     stats: {
       season: SEASON,
@@ -290,13 +290,13 @@ export const players: Player[] = [
     fullName: "Sukhdeep Shergill",
     number: 10,
     size: "L",
-    position: "Milieu relayeur",
+    position: "Central midfielder",
     captain: false,
-    foot: "Droit",
+    foot: "Right",
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/sukh.png",
     stats: {
       season: SEASON,
@@ -319,13 +319,13 @@ export const players: Player[] = [
     fullName: "Sahejpreet Randhawa",
     number: 11,
     size: "M",
-    position: "Milieu offensif",
+    position: "Attacking midfielder",
     captain: false,
-    foot: "Droit",
+    foot: "Right",
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/sehaj.png",
     stats: {
       season: SEASON,
@@ -348,13 +348,13 @@ export const players: Player[] = [
     fullName: "Rehan Mattu",
     number: 12,
     size: "M",
-    position: "Ailier droit",
+    position: "Right winger",
     captain: false,
-    foot: "Gauche",
+    foot: "Left",
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/rehan.png",
     stats: null,
   },
@@ -365,13 +365,13 @@ export const players: Player[] = [
     fullName: "Luqman Muhammad",
     number: 13,
     size: "L",
-    position: "Latéral droit",
+    position: "Right-back",
     captain: false,
     foot: null,
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/luqman.png",
     stats: null,
   },
@@ -382,13 +382,13 @@ export const players: Player[] = [
     fullName: "Gurnavdeep Singh",
     number: 14,
     size: "L",
-    position: "Milieu offensif",
+    position: "Attacking midfielder",
     captain: false,
-    foot: "Droit",
+    foot: "Right",
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/gurnav.png",
     stats: {
       season: SEASON,
@@ -411,13 +411,13 @@ export const players: Player[] = [
     fullName: "Bhupinder Shergill",
     number: 16,
     size: "M",
-    position: "Milieu défensif",
+    position: "Defensive midfielder",
     captain: false,
-    foot: "Droit",
+    foot: "Right",
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/bhupinder.png",
     stats: {
       season: SEASON,
@@ -440,13 +440,13 @@ export const players: Player[] = [
     fullName: "Gurpal Singh",
     number: 17,
     size: "M",
-    position: "Latéral gauche",
+    position: "Left-back",
     captain: false,
-    foot: "Droit",
+    foot: "Right",
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/gurpal.png",
     stats: null,
   },
@@ -457,13 +457,13 @@ export const players: Player[] = [
     fullName: "Jaspreet Singh",
     number: 18,
     size: "L",
-    position: "Ailier gauche",
+    position: "Left winger",
     captain: false,
-    foot: "Droit",
+    foot: "Right",
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/jassa.png",
     stats: {
       season: SEASON,
@@ -486,13 +486,13 @@ export const players: Player[] = [
     fullName: "Manprit Singh Garoya",
     number: 84,
     size: "XXL",
-    position: "Avant-centre",
+    position: "Striker",
     captain: false,
     foot: null,
     birth: null,
     height: null,
     bio: "",
-    status: "Actif",
+    status: "Active",
     image: "/images/players/manprit.png",
     stats: {
       season: SEASON,

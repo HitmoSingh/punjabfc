@@ -35,7 +35,7 @@ export function Footer() {
           <div className="text-xs uppercase tracking-[0.25em] text-white/40">Headquarters</div>
           <div className="mt-4 space-y-3 text-sm leading-7 text-white/65">
             <p>Paris, France</p>
-            <p>contact@fcpunjab.club</p>
+            <p><a href="mailto:engagez@punjabfc.fr" className="hover:text-white">engagez@punjabfc.fr</a></p>
             <p>Mon — Fri / 9:00 — 18:00</p>
           </div>
         </div>

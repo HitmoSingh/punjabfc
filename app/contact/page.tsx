@@ -1,6 +1,7 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import { Reveal } from '@/components/reveal';
 import { SectionHeading } from '@/components/section-heading';
+import ContactForm from './ContactForm';
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -20,7 +21,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
         <SectionHeading
           eyebrow="Contact"
           title="Join the Punjab prestige."
-          description="This page is already structured like your mockup with a direct inquiry form area, secondary information block and a full-width quote section."
+          description="Want to play for Punjab F.C., partner with the club or order a jersey? Send us a message and we will get back to you."
         />
       </Reveal>
 
@@ -28,15 +29,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
         <Reveal>
           <div className="panel rounded-3xl p-6 md:p-8">
             <div className="text-xs uppercase tracking-[0.25em] text-white/42">Direct inquiry</div>
-            <form className="mt-6 grid gap-4">
-              <input className="rounded-xl border border-white/8 bg-black/24 px-4 py-3 text-sm outline-none placeholder:text-white/28" placeholder="Full name" />
-              <input className="rounded-xl border border-white/8 bg-black/24 px-4 py-3 text-sm outline-none placeholder:text-white/28" placeholder="Email address" />
-              <input className="rounded-xl border border-white/8 bg-black/24 px-4 py-3 text-sm outline-none placeholder:text-white/28" placeholder="Subject" defaultValue={sujet} />
-              <textarea className="min-h-36 rounded-xl border border-white/8 bg-black/24 px-4 py-3 text-sm outline-none placeholder:text-white/28" placeholder="Tell us about your project or request" defaultValue={message} />
-              <button type="submit" className="rounded-sm bg-[#f2a321] px-5 py-3 text-xs font-semibold uppercase tracking-[0.25em] text-black">
-                Send inquiry
-              </button>
-            </form>
+            <ContactForm subject={sujet} message={message} />
           </div>
         </Reveal>
 
@@ -46,17 +39,11 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
               <div className="text-xs uppercase tracking-[0.25em] text-white/74">Follow the journey</div>
               <div className="mt-6 space-y-4 text-sm text-white/88">
                 <div className="flex items-start gap-3"><MapPin className="mt-1 h-4 w-4" /> Paris, France</div>
-                <div className="flex items-start gap-3"><Mail className="mt-1 h-4 w-4" /> contact@fcpunjab.club</div>
-                <div className="flex items-start gap-3"><Phone className="mt-1 h-4 w-4" /> +33 6 00 00 00 00</div>
+                <div className="flex items-start gap-3"><Mail className="mt-1 h-4 w-4" /> <a href="mailto:engagez@punjabfc.fr" className="hover:underline">engagez@punjabfc.fr</a></div>
               </div>
             </div>
           </Reveal>
 
-          <Reveal delay={0.14}>
-            <div className="panel rounded-3xl p-6 md:p-8">
-              <div className="h-52 rounded-2xl border border-white/8 bg-gradient-to-b from-white/8 to-transparent" />
-            </div>
-          </Reveal>
         </div>
       </div>
 

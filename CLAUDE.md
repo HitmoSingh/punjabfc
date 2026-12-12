@@ -1,6 +1,6 @@
 # Punjab F.C. · site du club
 
-Site du Punjab Football Club (Paris, fondé en 2015). Instagram : @punjabfc.paris.
+Site du Punjab Football Club (Paris, fondé en 2015). Instagram : @punjabfc.paris. Email du club : engagez@punjabfc.fr.
 Le propriétaire (Mohit) travaille en français : réponds en français. **Le site, lui, est en anglais** (un sélecteur de langue viendra plus tard).
 
 ## Stack
@@ -32,7 +32,7 @@ Projet Astro acheté à Bellostas Studio, adapté au Punjab. Guide complet : `ve
 - Tournoi à Amsterdam en août 2026. Saison 2026/27 en FSGT (présaison finie sur 14-3 contre Real Dugny).
 - Partenaires : ARCELEC (maillot, devant), Airisflow.com (dos), IamDesiMag (média DFT 2026).
 - Devises : « Together We Roar », « Punjab to Paris », « Pride. Identity. Heritage. »
-- La home (`app/page.tsx`) a été réécrite avec ces faits. Images peut-être encore issues de la maquette Figma : `elite-player.jpg`, `team-hero.png`.
+- La home (`app/page.tsx`) a été réécrite avec ces faits. `elite-player.jpg` n'existait pas : le bloc « A season built together » a un fond graphique en attendant une vraie photo de match. `team-hero.png` vient peut-être de la maquette Figma.
 
 ## Chantier en cours : liaison SportEasy → site
 SportEasy n'a pas d'API publique. Choix retenu : **un robot Playwright** qui se connecte et récupère les exports.
@@ -76,5 +76,36 @@ Code : `scripts/sporteasy/` (`index.ts` robot, `parse-export.ts` lecture xlsx, `
 - Matchs passés sans score saisi : non comptés, signalés sous le tableau des résultats.
 - « Best avg rating » : joueurs avec au moins 7 matchs joués (`MIN_MATCHES_FOR_RATING` dans `app/stats/[team]/page.tsx`).
 
+## Formulaire de contact (`/contact`)
+Envoi par le SMTP Hostinger de la boîte `engagez@punjabfc.fr` (le domaine est chez Hostinger, SPF déjà en place), vers cette même boîte, avec « Répondre à » = le visiteur. Pas de service tiers.
+- `app/contact/mail.ts` (validation + envoi nodemailer), `actions.ts` (action serveur), `ContactForm.tsx` (formulaire).
+- Seul `SMTP_PASSWORD` est obligatoire (`.env.local`, et à recopier dans les variables de l'hébergeur au déploiement). `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `CONTACT_TO` ont des valeurs par défaut dans `mail.ts`.
+- Testé de bout en bout le 12/12/2026 : envoi accepté par Hostinger.
+- Anti-spam : champ piège caché `website`. Pas de minuterie (elle bloquait de vrais visiteurs).
+- Soumission par `onSubmit` + `startTransition`, pas `<form action>` : avec action, React 19 vide les champs après chaque envoi, même en cas d'erreur de saisie.
+- Le vestiaire 3D pré-remplit sujet et message via `?sujet=…&taille=…`.
+
+## Page Our Story (`/story`, réécrite le 12/12/2026 d'après le brief STORY.md)
+Faits sourcés (SportEasy, Instagram). **À faire valider par le club avant la mise en ligne** (passages rédigés par interprétation) :
+- origines « des mêmes familles, des mêmes gurdwaras et des mêmes rues » ;
+- lecture de l'écusson (lion, ballon, tour Eiffel) ;
+- effectif « first and second generation » ;
+- année du trophée de Den Haag inconnue (« Abroad » dans la frise) ;
+- « More than ten years » / « A decade of football » : un post Instagram parle d'« une décennie et demie ».
+Le bloc « Season 2026/27 so far » est en dur (chiffres du 12/12/2026) : à brancher sur `app/data/sporteasy` (calculs dans `app/stats/lib.ts`).
+
+## Page Achievements (`/achievements`, réécrite le 12/12/2026 d'après ACHIEVEMENTS.md)
+Les 14 vrais trophées, du plus récent au plus ancien, relevés sur les plaques. Images : `public/images/trophies/<slug>.png` (la coupe rouge et or = `dft-paris-2024.png`).
+- Reste à compléter : résultat du Punjab F.C. au DFT 2024 (la fiche affiche « 3rd edition ») ; relire les descriptions.
+- Photos de match : remplir `gallery` du trophée. (Les anciennes images `trophy-XX-*.png` ont déjà disparu du dossier.)
+
+## Effectif (`/team`)
+En anglais depuis le 12/12/2026, y compris les données de `players.ts` (postes : Goalkeeper, Centre-back, Right-back, Left-back, Defensive/Central/Attacking midfielder, Right/Left winger, Striker ; pied : Right/Left/Both ; statut : Active/Injured/Pending). La fiche joueur affiche encore les stats 2025/26 saisies à la main.
+
+## CSS
+Mobile (revu le 12/12/2026, testé à 360 et 390 px) : grands titres toujours en taille responsive (ex. `text-[34px] sm:text-[46px] lg:text-[54px]`), jamais une taille fixe > 36 px seule ; grilles à une colonne sur mobile avec `grid-cols-1` et `min-w-0` sur les enfants (sinon un mot long élargit la colonne). En-tête : 72 px sous `xl`, 110/82 px au-dessus ; le menu mobile contient « Join the club ».
+Titres « Punjab to Paris » (home et Our Story) : « Punjab » écrit ਪੰਜਾਬ en or `#f2a321`, police Noto Sans Gurmukhi (`app/fonts.ts`, `tracking-normal` obligatoire), « Paris » en bleu `#1238ff`, `aria-label` en anglais sur le titre.
+Dans `app/globals.css`, les règles de base (`a { color: inherit }`…) doivent rester dans `@layer base`. Écrites hors couche, elles écrasent les classes Tailwind 4 (`text-white` sur un lien était ignoré : bouton noir sur noir).
+
 ## Autres idées en attente
-Home : prochain match et compte à rebours (iCal), derniers résultats, meilleurs buteurs, section DFT, fil Instagram, logos partenaires, vrai formulaire « Rejoindre le club ». Page Achievements : remplacer les trophées fictifs par les 14 vrais (post Instagram « trophy theatre » du 14/09/2026). Effectif : passer en anglais.
+Home : prochain match et compte à rebours (iCal), derniers résultats, meilleurs buteurs, section DFT, fil Instagram, logos partenaires, vrai formulaire « Rejoindre le club ».

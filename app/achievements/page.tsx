@@ -13,324 +13,307 @@ type Trophy = {
   category: string
   shortLabel: string
   accent: string
+  result: string
   description: string
-  schedule: string[]
+  facts: { label: string; value: string }[]
   cover: string
   gallery: string[]
 }
 
+// The 14 trophies of Punjab F.C., newest first. Source: engraved plaques (photos sent by the club).
+// To add match photos for a tournament, list them in `gallery` (files in public/images/trophies/).
 const trophies: Trophy[] = [
   {
     id: 1,
-    slug: "elite-cup-2025",
-    title: "Elite Cup",
-    year: "2025",
-    location: "Paris",
+    slug: "mela-den-haag-2026",
+    title: "9th Mela Den Haag",
+    year: "2026",
+    location: "Den Haag, Netherlands",
     category: "International",
-    shortLabel: "EC25",
+    shortLabel: "DH26",
     accent: "#f2a321",
+    result: "Winners",
     description:
-      "Une journée marquée par une forte intensité, une excellente cohésion d’équipe et une vraie maîtrise dans les temps forts du tournoi. FC Punjab a imposé son identité du premier match jusqu’à la finale.",
-    schedule: [
-      "09:00 — Accueil des équipes et briefing",
-      "10:00 — Match d’ouverture et entrée réussie dans le tournoi",
-      "12:30 — Qualification après une phase de groupes solide",
-      "15:00 — Demi-finale remportée au mental",
-      "18:00 — Finale maîtrisée et sacre du tournoi",
+      "First prize at the 9th Mela of the Indian Sports & Cultural Club in Den Haag. A title won abroad, against the Desi teams of the Netherlands.",
+    facts: [
+      { label: "Result", value: "1st prize" },
+      { label: "Date", value: "12 July 2026" },
+      { label: "Venue", value: "Den Haag, Netherlands" },
+      { label: "Organiser", value: "Indian Sports & Cultural Club" },
     ],
-    cover: "/images/trophies/trophy-01-cover.png",
-    gallery: [
-      "/images/trophies/trophy-01-1.png",
-      "/images/trophies/trophy-01-2.png",
-      "/images/trophies/trophy-01-3.png",
-      "/images/trophies/trophy-01-4.png",
-    ],
+    cover: "/images/trophies/mela-den-haag-2026.png",
+    gallery: [],
   },
   {
     id: 2,
-    slug: "heritage-shield-2025",
-    title: "Heritage Shield",
-    year: "2025",
-    location: "Lyon",
-    category: "National",
-    shortLabel: "HS25",
-    accent: "#4f8cff",
+    slug: "posc-amsterdam-2026",
+    title: "P.O.S.C. Tournament",
+    year: "2026",
+    location: "Amsterdam, Netherlands",
+    category: "International",
+    shortLabel: "AM26",
+    accent: "#c9ccd4",
+    result: "3rd place",
     description:
-      "Un tournoi tactique, avec une montée en puissance progressive. L’équipe a trouvé son meilleur niveau dans les matchs à élimination directe.",
-    schedule: [
-      "08:30 — Réunion d’équipe et mise en place tactique",
-      "10:15 — Premier succès avec clean sheet",
-      "13:00 — Match clé remporté dans les dernières minutes",
-      "16:10 — Demi-finale très disputée",
-      "19:00 — Finale gagnée sur une prestation collective de haut niveau",
+      "Third prize at the 2026 tournament of the Punjab Overseas Sports Club in Amsterdam, during the club’s summer tour of the Netherlands.",
+    facts: [
+      { label: "Result", value: "3rd prize" },
+      { label: "Year", value: "2026" },
+      { label: "Venue", value: "Amsterdam, Netherlands" },
+      { label: "Organiser", value: "Punjab Overseas Sports Club" },
     ],
-    cover: "/images/trophies/trophy-02-cover.png",
-    gallery: [
-      "/images/trophies/trophy-02-1.png",
-      "/images/trophies/trophy-02-2.png",
-      "/images/trophies/trophy-02-3.png",
-      "/images/trophies/trophy-02-4.png",
-    ],
+    cover: "/images/trophies/posc-amsterdam-2026.png",
+    gallery: [],
   },
   {
     id: 3,
-    slug: "kinetic-trophy-2024",
-    title: "Kinetic Trophy",
-    year: "2024",
-    location: "Marseille",
-    category: "Regional",
-    shortLabel: "KT24",
-    accent: "#ff8e4f",
+    slug: "diamond-club-brescia-2025",
+    title: "Torneo Diamond Club",
+    year: "2025",
+    location: "Borgonato, Italy",
+    category: "International",
+    shortLabel: "BS25",
+    accent: "#f2a321",
+    result: "First participation",
     description:
-      "Une victoire fondatrice pour le groupe, avec beaucoup d’émotion et un vrai message envoyé aux autres équipes sur l’ambition du club.",
-    schedule: [
-      "09:30 — Lancement du tournoi",
-      "11:00 — Gros match référence en phase de groupes",
-      "14:00 — Qualification anticipée",
-      "17:00 — Demi-finale dominée physiquement",
-      "20:00 — Trophée soulevé après une finale aboutie",
+      "Punjab F.C.’s first appearance at the Diamond Club Brescia tournament, in its 10th edition, played over two days in Borgonato, near Brescia. The squad did not reach the knockout stage, but came home with a participation trophy and a first taste of Italian football.",
+    facts: [
+      { label: "Result", value: "First participation" },
+      { label: "Edition", value: "10th" },
+      { label: "Date", value: "5–6 July 2025" },
+      { label: "Venue", value: "Borgonato (BS), Italy" },
+      { label: "Organiser", value: "Diamond Club Brescia" },
     ],
-    cover: "/images/trophies/trophy-03-cover.png",
-    gallery: [
-      "/images/trophies/trophy-03-1.png",
-      "/images/trophies/trophy-03-2.png",
-      "/images/trophies/trophy-03-3.png",
-      "/images/trophies/trophy-03-4.png",
-    ],
+    cover: "/images/trophies/diamond-club-brescia-2025.png",
+    gallery: [],
   },
   {
     id: 4,
-    slug: "paris-champions-2024",
-    title: "Paris Champions",
-    year: "2024",
-    location: "Paris",
-    category: "City Cup",
-    shortLabel: "PC24",
-    accent: "#a06cff",
+    slug: "posc-amsterdam-2025",
+    title: "P.O.S.C. Tournament",
+    year: "2025",
+    location: "Amsterdam, Netherlands",
+    category: "International",
+    shortLabel: "AM25",
+    accent: "#3fb37f",
+    result: "Winners",
     description:
-      "Une journée symbolique à domicile, avec une forte présence du public et une performance qui a confirmé la montée en stature du club.",
-    schedule: [
-      "09:00 — Arrivée des équipes et accueil supporters",
-      "10:30 — Départ fort avec un premier succès",
-      "12:00 — Match nul stratégique pour sécuriser la qualification",
-      "15:30 — Demi-finale gagnée aux tirs au but",
-      "18:30 — Finale remportée dans une grosse ambiance",
+      "First prize at the 2025 Punjab Overseas Sports Club tournament in Amsterdam: after a third place in 2023, Punjab F.C. went all the way.",
+    facts: [
+      { label: "Result", value: "1st prize" },
+      { label: "Date", value: "15 June 2025" },
+      { label: "Venue", value: "Amsterdam, Netherlands" },
+      { label: "Organiser", value: "Punjab Overseas Sports Club" },
     ],
-    cover: "/images/trophies/trophy-04-cover.png",
-    gallery: [
-      "/images/trophies/trophy-04-1.png",
-      "/images/trophies/trophy-04-2.png",
-      "/images/trophies/trophy-04-3.png",
-      "/images/trophies/trophy-04-4.png",
-    ],
+    cover: "/images/trophies/posc-amsterdam-2025.png",
+    gallery: [],
   },
   {
     id: 5,
-    slug: "european-roots-cup-2024",
-    title: "European Roots Cup",
-    year: "2024",
-    location: "Brussels",
-    category: "International",
-    shortLabel: "ER24",
-    accent: "#2fd1a4",
+    slug: "tournoi-coubron-2025",
+    title: "Tournoi de Coubron",
+    year: "2025",
+    location: "Coubron (93), France",
+    category: "FSGT",
+    shortLabel: "CB25",
+    accent: "#3d6bff",
+    result: "Champions",
     description:
-      "Tournoi exigeant face à des profils variés. FC Punjab a su s’adapter à chaque adversaire et imposer sa personnalité dans les moments clés.",
-    schedule: [
-      "08:45 — Briefing match et repérage",
-      "10:00 — Entrée sérieuse dans la compétition",
-      "13:15 — Qualification obtenue sur un gros match défensif",
-      "16:00 — Demi-finale avec grosse intensité",
-      "19:20 — Finale contrôlée et victoire méritée",
+      "Champions of the Coubron tournament in Seine-Saint-Denis, in 7-a-side football under the FSGT banner.",
+    facts: [
+      { label: "Result", value: "Champions" },
+      { label: "Year", value: "2025" },
+      { label: "Competition", value: "FSGT · 7-a-side" },
+      { label: "Venue", value: "Coubron (93), France" },
     ],
-    cover: "/images/trophies/trophy-05-cover.png",
-    gallery: [
-      "/images/trophies/trophy-05-1.png",
-      "/images/trophies/trophy-05-2.png",
-      "/images/trophies/trophy-05-3.png",
-      "/images/trophies/trophy-05-4.png",
-    ],
+    cover: "/images/trophies/tournoi-coubron-2025.png",
+    gallery: [],
   },
   {
     id: 6,
-    slug: "legacy-invitational-2024",
-    title: "Legacy Invitational",
-    year: "2024",
-    location: "Lille",
-    category: "Invitational",
-    shortLabel: "LI24",
-    accent: "#ffd447",
+    slug: "antwerp-sikh-league-2025",
+    title: "Antwerp Sikh Amateur League",
+    year: "2024/25",
+    location: "Antwerp, Belgium",
+    category: "League",
+    shortLabel: "AN25",
+    accent: "#c9ccd4",
+    result: "1st place",
     description:
-      "Un tournoi où l’équipe a affiché maturité et maîtrise émotionnelle, avec une vraie capacité à faire basculer les matchs.",
-    schedule: [
-      "09:15 — Mise en route du groupe",
-      "11:10 — Deuxième match décisif",
-      "13:40 — Qualification validée",
-      "17:00 — Demi-finale remportée avec autorité",
-      "19:10 — Finale serrée gagnée en fin de match",
+      "First place in the 2024–2025 Antwerpse Sikhse Amateurs Voetbal Liga in Belgium: a whole season on top, not just one day.",
+    facts: [
+      { label: "Result", value: "1st place" },
+      { label: "Season", value: "2024–2025" },
+      { label: "Competition", value: "Antwerpse Sikhse Amateurs Voetbal Liga" },
+      { label: "Country", value: "Belgium" },
     ],
-    cover: "/images/trophies/trophy-06-cover.png",
-    gallery: [
-      "/images/trophies/trophy-06-1.png",
-      "/images/trophies/trophy-06-2.png",
-      "/images/trophies/trophy-06-3.png",
-      "/images/trophies/trophy-06-4.png",
-    ],
+    cover: "/images/trophies/antwerp-sikh-league-2025.png",
+    gallery: [],
   },
   {
     id: 7,
-    slug: "gold-standard-cup-2023",
-    title: "Gold Standard Cup",
-    year: "2023",
-    location: "Nice",
-    category: "Regional",
-    shortLabel: "GS23",
-    accent: "#ff6b6b",
+    slug: "dft-paris-2024",
+    title: "Desi Football Tournament",
+    year: "2024",
+    location: "Paris, France",
+    category: "Home tournament",
+    shortLabel: "DFT24",
+    accent: "#c0392b",
+    result: "3rd edition",
     description:
-      "Première grande confirmation du projet sportif, avec une équipe déjà très cohérente et redoutable dans les phases finales.",
-    schedule: [
-      "09:00 — Lancement du tournoi",
-      "10:40 — Match référence offensif",
-      "13:20 — Dernier match de poule solide",
-      "16:30 — Demi-finale gagnée proprement",
-      "18:45 — Finale remportée avec caractère",
+      "The cup of the 3rd Desi Football Tournament, the club’s own event, bringing Desi teams from France and across Europe together in Paris.",
+    facts: [
+      { label: "Edition", value: "3rd" },
+      { label: "Year", value: "2024" },
+      { label: "Organiser", value: "Punjab F.C." },
     ],
-    cover: "/images/trophies/trophy-07-cover.png",
-    gallery: [
-      "/images/trophies/trophy-07-1.png",
-      "/images/trophies/trophy-07-2.png",
-      "/images/trophies/trophy-07-3.png",
-      "/images/trophies/trophy-07-4.png",
-    ],
+    cover: "/images/trophies/dft-paris-2024.png",
+    gallery: [],
   },
   {
     id: 8,
-    slug: "prestige-series-2023",
-    title: "Prestige Series",
+    slug: "den-haag-5th-tournament",
+    title: "5th Den Haag Tournament",
     year: "2023",
-    location: "Milan",
+    location: "Den Haag, Netherlands",
     category: "International",
-    shortLabel: "PS23",
-    accent: "#5bd4ff",
+    shortLabel: "DH5",
+    accent: "#c0392b",
+    result: "Winners",
     description:
-      "Déplacement marquant à l’international. L’équipe a répondu présente avec beaucoup de personnalité et un état d’esprit irréprochable.",
-    schedule: [
-      "08:00 — Arrivée et repérage terrain",
-      "09:45 — Premier match réussi",
-      "12:45 — Gros duel remporté avec maîtrise",
-      "16:20 — Demi-finale dans une grosse ambiance",
-      "20:00 — Finale remportée à l’extérieur",
+      "Winners of the 5th tournament of the Indian Cultural & Sports Club in Den Haag: the first title in a story with Den Haag that continued all the way to the 2026 Mela.",
+    facts: [
+      { label: "Result", value: "1st prize" },
+      { label: "Edition", value: "5th" },
+      { label: "Date", value: "13 August 2023" },
+      { label: "Venue", value: "Den Haag, Netherlands" },
+      { label: "Organiser", value: "Indian Cultural & Sports Club" },
     ],
-    cover: "/images/trophies/trophy-08-cover.png",
-    gallery: [
-      "/images/trophies/trophy-08-1.png",
-      "/images/trophies/trophy-08-2.png",
-      "/images/trophies/trophy-08-3.png",
-      "/images/trophies/trophy-08-4.png",
-    ],
+    cover: "/images/trophies/den-haag-5th-tournament.png",
+    gallery: [],
   },
   {
     id: 9,
-    slug: "unity-cup-2023",
-    title: "Unity Cup",
+    slug: "posc-amsterdam-2023",
+    title: "P.O.S.C. Tournament",
     year: "2023",
-    location: "Birmingham",
-    category: "Community",
-    shortLabel: "UC23",
-    accent: "#8ee05a",
+    location: "Amsterdam, Netherlands",
+    category: "International",
+    shortLabel: "AM23",
+    accent: "#f2a321",
+    result: "3rd place",
     description:
-      "Une victoire importante dans un tournoi à forte dimension communautaire, parfaitement alignée avec l’identité du club.",
-    schedule: [
-      "09:20 — Cérémonie d’ouverture",
-      "10:50 — Match maîtrisé malgré un début tendu",
-      "13:10 — Qualification acquise",
-      "15:40 — Demi-finale intense",
-      "18:10 — Finale gagnée avec beaucoup de maîtrise",
+      "Third prize at the 2023 Punjab Overseas Sports Club tournament in Amsterdam, the start of a long story between the club and the Dutch Desi scene.",
+    facts: [
+      { label: "Result", value: "3rd prize" },
+      { label: "Date", value: "23 July 2023" },
+      { label: "Venue", value: "Amsterdam, Netherlands" },
+      { label: "Organiser", value: "Punjab Overseas Sports Club" },
     ],
-    cover: "/images/trophies/trophy-09-cover.png",
-    gallery: [
-      "/images/trophies/trophy-09-1.png",
-      "/images/trophies/trophy-09-2.png",
-      "/images/trophies/trophy-09-3.png",
-      "/images/trophies/trophy-09-4.png",
-    ],
+    cover: "/images/trophies/posc-amsterdam-2023.png",
+    gallery: [],
   },
   {
     id: 10,
-    slug: "continental-crown-2023",
-    title: "Continental Crown",
+    slug: "indo-french-malakoff-2023",
+    title: "Indo French Football Tournament",
     year: "2023",
-    location: "Amsterdam",
-    category: "International",
-    shortLabel: "CC23",
-    accent: "#fca5ff",
+    location: "Malakoff, France",
+    category: "National",
+    shortLabel: "MK23",
+    accent: "#f2a321",
+    result: "Winners",
     description:
-      "Un tournoi très relevé qui a permis à FC Punjab de montrer sa qualité de jeu et sa capacité à performer sous pression.",
-    schedule: [
-      "08:30 — Activation et échauffement",
-      "10:10 — Début de tournoi convaincant",
-      "12:50 — Match charnière remporté",
-      "16:10 — Demi-finale avec beaucoup d’intensité",
-      "19:30 — Sacre après une finale complète",
+      "Winners of the 2023 Indo French Football Tournament in Malakoff, on the edge of Paris, where the Indian and French football communities meet.",
+    facts: [
+      { label: "Result", value: "Winners" },
+      { label: "Year", value: "2023" },
+      { label: "Venue", value: "Malakoff, France" },
     ],
-    cover: "/images/trophies/trophy-10-cover.png",
-    gallery: [
-      "/images/trophies/trophy-10-1.png",
-      "/images/trophies/trophy-10-2.png",
-      "/images/trophies/trophy-10-3.png",
-      "/images/trophies/trophy-10-4.png",
-    ],
+    cover: "/images/trophies/indo-french-malakoff-2023.png",
+    gallery: [],
   },
   {
     id: 11,
-    slug: "club-honours-cup-2022",
-    title: "Club Honours Cup",
-    year: "2022",
-    location: "Paris",
-    category: "Founding Era",
-    shortLabel: "CH22",
-    accent: "#ffb86b",
+    slug: "sher-e-punjab",
+    title: "Sher-e-Punjab Cup",
+    year: "2023",
+    location: "Sher-e-Punjab F.A.",
+    category: "Community",
+    shortLabel: "SEP",
+    accent: "#e2412f",
+    result: "1st place",
     description:
-      "Un trophée important dans l’histoire du club, qui a servi de socle émotionnel et compétitif pour la suite du projet.",
-    schedule: [
-      "09:00 — Début du tournoi",
-      "11:00 — Première victoire importante",
-      "13:30 — Confirmation de la qualification",
-      "16:00 — Demi-finale gagnée au courage",
-      "18:00 — Premier grand titre du projet",
+      "First place in the tournament of the Sher-e-Punjab Football Association. The lion of Punjab on the medallion, the silver cup in Punjab F.C.’s cabinet.",
+    facts: [
+      { label: "Result", value: "1st place" },
+      { label: "Year", value: "2023" },
+      { label: "Organiser", value: "Sher-e-Punjab Football Association" },
     ],
-    cover: "/images/trophies/trophy-11-cover.png",
-    gallery: [
-      "/images/trophies/trophy-11-1.png",
-      "/images/trophies/trophy-11-2.png",
-      "/images/trophies/trophy-11-3.png",
-      "/images/trophies/trophy-11-4.png",
-    ],
+    cover: "/images/trophies/sher-e-punjab.png",
+    gallery: [],
   },
   {
     id: 12,
-    slug: "kinetic-founders-trophy-2022",
-    title: "Kinetic Founders Trophy",
-    year: "2022",
-    location: "Leicester",
-    category: "Founding Era",
-    shortLabel: "KF22",
-    accent: "#6cc7ff",
+    slug: "fsgt93-coupe-consolante-2023",
+    title: "FSGT 93 Consolation Cup",
+    year: "2022/23",
+    location: "Seine-Saint-Denis, France",
+    category: "FSGT",
+    shortLabel: "FS23",
+    accent: "#c9ccd4",
+    result: "Finalists",
     description:
-      "Cette journée a fixé les standards du groupe : intensité, représentation et ambition. Un trophée fondateur dans l’ADN de FC Punjab.",
-    schedule: [
-      "08:45 — Mise en route collective",
-      "10:20 — Match d’ouverture gagné",
-      "13:00 — Qualification assurée",
-      "16:15 — Demi-finale solide",
-      "18:40 — Titre fondateur validé",
+      "Finalists of the departmental consolation cup of the FSGT 93, in 7-a-side football: the club’s first cup run in the federation.",
+    facts: [
+      { label: "Result", value: "Finalists" },
+      { label: "Season", value: "2022/2023" },
+      { label: "Competition", value: "Coupe Consolante Départementale · FSGT 93 Foot à 7" },
     ],
-    cover: "/images/trophies/trophy-12-cover.png",
-    gallery: [
-      "/images/trophies/trophy-12-1.png",
-      "/images/trophies/trophy-12-2.png",
-      "/images/trophies/trophy-12-3.png",
-      "/images/trophies/trophy-12-4.png",
+    cover: "/images/trophies/fsgt93-coupe-consolante-2023.png",
+    gallery: [],
+  },
+  {
+    id: 13,
+    slug: "martyrs-memorial-2022",
+    title: "Martyrs Memorial Tournament",
+    year: "2022",
+    location: "France",
+    category: "National",
+    shortLabel: "MM22",
+    accent: "#f2a321",
+    result: "Winners",
+    description:
+      "Winners of the 2022 annual tournament held in the sweet memory of the martyrs, presented by Punjab Sports Club France.",
+    facts: [
+      { label: "Result", value: "Winners" },
+      { label: "Year", value: "2022" },
+      { label: "Organiser", value: "Punjab Sports Club France" },
     ],
+    cover: "/images/trophies/martyrs-memorial-2022.png",
+    gallery: [],
+  },
+  {
+    id: 14,
+    slug: "vaisakhi-mela-2019",
+    title: "Vaisakhi Mela",
+    year: "2019",
+    location: "Netherlands",
+    category: "International",
+    shortLabel: "VM19",
+    accent: "#c9ccd4",
+    result: "Winners",
+    description:
+      "First prize in the senior football tournament of the 2019 Vaisakhi Mela, the harvest festival celebrated by the Punjabi community.",
+    facts: [
+      { label: "Result", value: "1st prize · Senior football" },
+      { label: "Year", value: "2019" },
+      { label: "Category", value: "Senior football" },
+      { label: "Event", value: "Vaisakhi Mela" },
+      { label: "Country", value: "Netherlands" },
+    ],
+    cover: "/images/trophies/vaisakhi-mela-2019.png",
+    gallery: [],
   },
 ]
 
@@ -374,10 +357,11 @@ export default function AchievementsPage() {
               Trophies
             </div>
             <h1 className="mt-4 text-[44px] font-black uppercase leading-[0.92] tracking-[-0.04em] md:text-[76px]">
-              12 titles. <span className="text-[#f2a321]">One identity.</span>
+              14 trophies. <span className="text-[#f2a321]">One identity.</span>
             </h1>
             <p className="mt-5 max-w-[720px] text-[15px] leading-8 text-white/62 md:text-[17px]">
-              Explore the 12 trophies that shaped FC Punjab.
+              From Paris to Amsterdam, Den Haag, Antwerp and Brescia: explore the 14 trophies
+              that tell the story of Punjab F.C.
             </p>
           </motion.div>
 
@@ -474,11 +458,11 @@ export default function AchievementsPage() {
             {trophy.shortLabel}
           </div>
 
-          <div className="text-[13px] uppercase tracking-[0.22em] text-white/45">
-            {trophy.location} — {trophy.year}
+          <div className="text-[12px] uppercase tracking-[0.22em] text-white/45">
+            {trophy.result} · {trophy.year}
           </div>
 
-          <h2 className="mt-3 text-[32px] font-black uppercase leading-[0.92] tracking-[-0.03em] text-white md:text-[38px]">
+          <h2 className="mt-3 text-[28px] font-black uppercase leading-[0.92] tracking-[-0.03em] text-white md:text-[32px]">
             {trophy.title}
           </h2>
         </div>
@@ -522,29 +506,26 @@ export default function AchievementsPage() {
               transition={{ duration: 0.28 }}
               className="overflow-hidden rounded-[24px] border border-white/8 bg-[#0b0e14]"
             >
-              <button
-                type="button"
-                className="flex w-full items-center justify-between gap-4 px-6 py-6 text-left md:px-8"
-              >
+              <div className="flex w-full items-center justify-between gap-4 px-6 py-6 text-left md:px-8">
                 <div>
                   <div className="text-[11px] font-bold uppercase tracking-[0.28em] text-white/40">
-                    Tournament story
+                    {active.category}
                   </div>
                   <div className="mt-3 text-[28px] font-black uppercase leading-none tracking-[-0.03em] text-white md:text-[40px]">
                     {active.title}
                   </div>
                   <div className="mt-3 text-[13px] uppercase tracking-[0.18em] text-white/50">
-                    {active.location} — {active.year}
+                    {active.location} · {active.year}
                   </div>
                 </div>
 
                 <div
-                  className="rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-black"
+                  className="shrink-0 rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-black"
                   style={{ backgroundColor: active.accent }}
                 >
-                  Open
+                  {active.result}
                 </div>
-              </button>
+              </div>
 
               <div className="border-t border-white/8 px-6 pb-8 pt-2 md:px-8">
                 <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
@@ -556,59 +537,69 @@ export default function AchievementsPage() {
                       {active.description}
                     </p>
 
-                    <div className="mt-10 text-[11px] font-bold uppercase tracking-[0.28em] text-[#f2a321]">
-                      Tournament timeline
-                    </div>
-
-                    <div className="mt-5 space-y-4">
-                      {active.schedule.map((step, index) => (
-                        <motion.div
-                          key={step}
-                          initial={{ opacity: 0, x: -12 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true, amount: 0.3 }}
-                          transition={{ duration: 0.28, delay: index * 0.04 }}
-                          className="rounded-[14px] border border-white/8 bg-white/[0.03] px-5 py-4"
-                        >
-                          <div className="text-[14px] leading-7 text-white/72">
-                            {step}
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
+                    {active.facts.length > 0 && (
+                      <>
+                        <div className="mt-10 text-[11px] font-bold uppercase tracking-[0.28em] text-[#f2a321]">
+                          Key facts
+                        </div>
+                        <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+                          {active.facts.map((fact, index) => (
+                            <motion.div
+                              key={fact.label}
+                              initial={{ opacity: 0, x: -12 }}
+                              whileInView={{ opacity: 1, x: 0 }}
+                              viewport={{ once: true, amount: 0.3 }}
+                              transition={{ duration: 0.28, delay: index * 0.04 }}
+                              className="rounded-[14px] border border-white/8 bg-white/[0.03] px-5 py-4"
+                            >
+                              <dt className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/40">{fact.label}</dt>
+                              <dd className="mt-1 text-[15px] leading-6 text-white/80">{fact.value}</dd>
+                            </motion.div>
+                          ))}
+                        </dl>
+                      </>
+                    )}
                   </div>
 
                   <div>
                     <div className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#f2a321]">
-                      Tournament gallery
+                      {active.gallery.length > 0 ? "Tournament gallery" : "The trophy"}
                     </div>
 
-                    <div className="mt-5 grid gap-5 sm:grid-cols-2">
-                      {active.gallery.map((src, index) => (
-                        <motion.div
-                          key={src}
-                          initial={{ opacity: 0, y: 24, scale: 0.98 }}
-                          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                          viewport={{ once: true, amount: 0.25 }}
-                          transition={{ duration: 0.38, delay: index * 0.05 }}
-                          whileHover={{ y: -4 }}
-                          className={`group relative overflow-hidden rounded-[18px] border border-white/8 bg-[#11151d] ${
-                            index === 0 ? "sm:col-span-2 h-[320px]" : "h-[260px]"
-                          }`}
-                        >
-                          <Image
-                            src={src}
-                            alt={`${active.title} gallery ${index + 1}`}
-                            fill
-                            className="object-cover transition duration-500 group-hover:scale-[1.03]"
-                          />
-                          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,11,0.08),rgba(5,7,11,0.55))]" />
-                          <div className="absolute left-4 top-4 rounded-full border border-white/12 bg-black/30 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/78">
-                            Photo {index + 1}
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
+                    {active.gallery.length === 0 ? (
+                      <div className="relative mt-5 h-[520px] overflow-hidden rounded-[18px] border border-white/8 bg-[radial-gradient(circle_at_50%_40%,rgba(242,163,33,0.14),#0b0e14_65%)]">
+                        <Image
+                          src={active.cover}
+                          alt={active.title}
+                          fill
+                          sizes="(max-width: 1024px) 90vw, 600px"
+                          className="object-contain p-8 drop-shadow-[0_22px_45px_rgba(0,0,0,0.5)]"
+                        />
+                      </div>
+                    ) : (
+                      <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                        {active.gallery.map((src, index) => (
+                          <motion.div
+                            key={src}
+                            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                            viewport={{ once: true, amount: 0.25 }}
+                            transition={{ duration: 0.38, delay: index * 0.05 }}
+                            whileHover={{ y: -4 }}
+                            className={`group relative overflow-hidden rounded-[18px] border border-white/8 bg-[#11151d] ${
+                              index === 0 ? "sm:col-span-2 h-[320px]" : "h-[260px]"
+                            }`}
+                          >
+                            <Image
+                              src={src}
+                              alt={`${active.title} photo ${index + 1}`}
+                              fill
+                              className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                            />
+                          </motion.div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

@@ -3,6 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
+import { gurmukhi } from "@/app/fonts"
 
 // Club facts: official 2025/26 season review and posts from @punjabfc.paris (December 2026).
 const trophyCase = [
@@ -91,7 +92,7 @@ function BackgroundGrid() {
 function HeroSection() {
   return (
     <section className="relative z-10 w-full">
-      <div className="relative h-[88vh] min-h-[760px] max-h-[980px] w-full overflow-hidden border-y border-white/8 bg-black/20 shadow-[0_20px_70px_rgba(0,0,0,0.35)]">
+      <div className="relative min-h-[760px] w-full overflow-hidden lg:h-[88vh] lg:max-h-[980px] border-y border-white/8 bg-black/20 shadow-[0_20px_70px_rgba(0,0,0,0.35)]">
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/bg-pattern.png"
@@ -135,8 +136,10 @@ function HeroSection() {
 
         <div className="absolute inset-y-0 left-0 z-[13] w-[42%] bg-[linear-gradient(90deg,rgba(5,7,11,0.95),rgba(5,7,11,0.48),transparent)]" />
         <div className="absolute inset-y-0 right-0 z-[13] w-[30%] bg-[linear-gradient(270deg,rgba(5,7,11,0.90),rgba(5,7,11,0.38),transparent)]" />
+        {/* Mobile : voile sombre derrière le texte, posé sur la photo de l'équipe. */}
+        <div className="absolute inset-0 z-[14] bg-[linear-gradient(to_top,rgba(5,7,11,0.97)_0%,rgba(5,7,11,0.9)_45%,rgba(5,7,11,0.35)_72%,transparent_88%)] lg:hidden" />
 
-        <div className="relative z-20 flex h-full items-end px-7 pb-14 pt-8 md:px-8 lg:px-10">
+        <div className="relative z-20 flex min-h-[760px] items-end px-7 pb-14 pt-48 md:px-8 lg:h-full lg:min-h-0 lg:px-10 lg:pt-8">
           <div className="grid w-full items-end gap-8 lg:grid-cols-[1.02fr_0.98fr]">
             <div className="self-end">
               <motion.div
@@ -155,11 +158,14 @@ function HeroSection() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.06 }}
+                aria-label="Punjab to Paris"
                 className="max-w-[520px] text-[56px] font-black uppercase leading-[0.94] tracking-[-0.05em] text-white md:text-[92px]"
               >
-                Punjab
+                <span lang="pa" className={`${gurmukhi.className} tracking-normal text-[#f2a321]`}>
+                  ਪੰਜਾਬ
+                </span>
                 <br />
-                to Paris
+                to <span className="text-[#1238ff]">Paris</span>
               </motion.h1>
 
               <motion.p
@@ -239,21 +245,17 @@ function HighlightsSection() {
   return (
     <section className="relative z-10 w-full px-6 py-8 md:px-10">
       <div className="grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
-        <div className="group relative min-h-[330px] overflow-hidden rounded-[8px] border border-white/8 bg-[#10141b]">
-          <Image
-            src="/images/elite-player.jpg"
-            alt="Punjab F.C. in action"
-            fill
-            className="object-cover transition duration-500 group-hover:scale-[1.025]"
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.06),rgba(5,7,11,0.3)_45%,rgba(5,7,11,0.92)_100%)]" />
+        {/* Pas encore de photo de match : fond graphique. Pour en mettre une, ajouter ici une <Image fill> + le voile sombre. */}
+        <div className="relative min-h-[330px] overflow-hidden rounded-[8px] border border-white/8 bg-[#10141b]">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(242,163,33,0.22),transparent_45%),radial-gradient(circle_at_10%_100%,rgba(18,56,255,0.14),transparent_40%)]" />
+          <div className="absolute inset-0 opacity-[0.05] [background-image:repeating-linear-gradient(90deg,#f2a321_0_28px,transparent_28px_56px)]" />
 
           <div className="relative z-10 flex min-h-[330px] flex-col justify-end p-7">
             <div className="mb-3 inline-flex w-fit rounded bg-[#f1b431] px-3 py-1 text-[9px] font-black uppercase tracking-[0.22em] text-black">
               Official 2025/26 Season Review
             </div>
 
-            <h2 className="max-w-[460px] text-[42px] font-black uppercase leading-[0.92] tracking-[-0.03em] text-white">
+            <h2 className="max-w-[460px] text-[32px] sm:text-[42px] font-black uppercase leading-[0.92] tracking-[-0.03em] text-white">
               A season built
               <br />
               together
@@ -374,7 +376,7 @@ function CampaignSection() {
 function KitSection() {
   return (
     <section className="relative z-10 w-full px-6 py-8 md:px-10">
-      <div className="grid items-center gap-10 border border-white/6 bg-[#16171b] px-7 py-12 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="grid grid-cols-1 items-center gap-10 border border-white/6 bg-[#16171b] px-5 py-10 sm:px-7 sm:py-12 lg:grid-cols-[1.15fr_0.85fr]">
         <Link
           href="/maillots"
           className="group relative block overflow-hidden rounded-[6px] bg-black shadow-[0_18px_40px_rgba(0,0,0,0.25)]"
@@ -388,11 +390,11 @@ function KitSection() {
           />
         </Link>
 
-        <div className="max-w-[560px]">
+        <div className="min-w-0 max-w-[560px]">
           <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f2a321]">
             The Threads of Pride
           </div>
-          <h2 className="mt-4 text-[54px] font-black uppercase leading-[0.92] tracking-[-0.04em] text-white">
+          <h2 className="mt-4 text-[34px] font-black uppercase leading-[0.92] tracking-[-0.04em] text-white sm:text-[46px] lg:text-[54px]">
             Rooted in Punjab.
             <br />
             <span className="text-[#f2a321]">Representing in Paris.</span>
@@ -425,7 +427,7 @@ function PillarsSection() {
           <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f2a321]">
             What We Stand For
           </div>
-          <h2 className="mt-4 text-[44px] font-black uppercase leading-[0.94] tracking-[-0.03em] text-white">
+          <h2 className="mt-4 text-[34px] font-black uppercase leading-[0.94] tracking-[-0.03em] text-white sm:text-[44px]">
             Every player matters
           </h2>
         </div>
@@ -474,7 +476,7 @@ function FinalCTA() {
           <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-black/60">
             Together We Roar
           </div>
-          <h2 className="mt-4 text-[46px] font-black uppercase leading-[0.94] tracking-[-0.03em] text-black">
+          <h2 className="mt-4 text-[34px] font-black uppercase leading-[0.94] tracking-[-0.03em] text-black sm:text-[46px]">
             Player, partner or supporter: join the pride.
           </h2>
           <div className="mt-8 flex flex-wrap gap-4">

@@ -43,18 +43,18 @@ export default function Navbar() {
         }`}
       >
         <div
-          className={`mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 transition-all duration-300 md:px-10 ${
-            scrolled ? "h-[82px]" : "h-[110px]"
+          className={`mx-auto flex h-[72px] w-full max-w-[1600px] items-center justify-between px-5 transition-all duration-300 md:px-10 ${
+            scrolled ? "xl:h-[82px]" : "xl:h-[110px]"
           }`}
         >
           <Link href="/" className="flex items-center gap-4">
-            <div className="flex h-16 w-16 items-center justify-center">
+            <div className="flex h-12 w-12 items-center justify-center xl:h-16 xl:w-16">
   <Image
     src="/images/logopfc.png"
     alt="Punjab FC"
     width={70}
     height={70}
-    className="h-auto w-auto max-h-16 object-contain"
+    className="h-auto w-auto max-h-12 object-contain xl:max-h-16"
   />
 </div>
 
@@ -104,6 +104,9 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
             className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/10 bg-white/5 text-white xl:hidden"
           >
             {open ? <X size={20} /> : <Menu size={20} />}
@@ -117,18 +120,31 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="fixed inset-x-0 top-[82px] z-40 border-b border-white/10 bg-[#05070b]/96 px-6 py-5 backdrop-blur-xl xl:hidden"
+            id="mobile-menu"
+            className="fixed inset-x-0 top-[72px] z-40 max-h-[calc(100dvh-72px)] overflow-y-auto border-b border-white/10 bg-[#05070b]/96 px-5 py-5 backdrop-blur-xl xl:hidden"
           >
             <div className="flex flex-col gap-2">
-              {navLinks.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="rounded-xl px-4 py-4 text-[13px] font-semibold uppercase tracking-[0.16em] text-white/72 hover:bg-white/5 hover:text-white"
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {navLinks.map((item) => {
+                const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`rounded-xl px-4 py-4 text-[13px] font-semibold uppercase tracking-[0.16em] hover:bg-white/5 hover:text-white ${
+                      active ? "bg-white/6 text-white" : "text-white/72"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              })}
+              <Link
+                href="/contact"
+                className="mt-3 rounded-md bg-[#f2a321] px-4 py-4 text-center text-[12px] font-bold uppercase tracking-[0.18em] text-black"
+              >
+                Join the club
+              </Link>
             </div>
           </motion.div>
         )}
