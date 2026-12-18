@@ -30,8 +30,8 @@ export interface Player {
 }
 
 export const POSITIONS: { key: Pos; label: string; short: string }[] = [
-  { key: 'POR', label: 'Gardiens', short: 'GB' },
-  { key: 'DEF', label: 'Défenseurs', short: 'DEF' },
-  { key: 'MED', label: 'Milieux', short: 'MIL' },
-  { key: 'DEL', label: 'Attaquants', short: 'ATT' },
+  { key: 'POR', label: 'Goalkeepers', short: 'GK' },
+  { key: 'DEF', label: 'Defenders', short: 'DEF' },
+  { key: 'MED', label: 'Midfielders', short: 'MID' },
+  { key: 'DEL', label: 'Forwards', short: 'FWD' },
 ];

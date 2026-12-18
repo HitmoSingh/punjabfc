@@ -176,7 +176,7 @@ export class LockerRoom {
     };
     players.forEach((player, i) => add(player, i));
     // la camiseta del personalizador: no cuelga de la barra, solo aparece en primer plano
-    this.custom = add({ ...players[players.length - 1], id: 'custom', shirt: 'TON NOM', dorsal: 12, pos: 'DEL', capitan: false }, players.length, false);
+    this.custom = add({ ...players[players.length - 1], id: 'custom', shirt: 'YOUR NAME', dorsal: 12, pos: 'DEL', capitan: false }, players.length, false);
     this.custom.scale = 0.0001;
 
     this.layout();

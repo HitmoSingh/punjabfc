@@ -130,7 +130,8 @@ export default function TeamExperience({ selectedSlug }: { selectedSlug: string 
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-40 overflow-y-auto bg-[radial-gradient(circle_at_top,rgba(26,150,210,0.14),transparent_25%),linear-gradient(180deg,#07111a,#07111a)] pt-[90px] text-white xl:pt-[118px]"
+              data-lenis-prevent
+              className="fixed inset-0 z-40 overflow-y-auto bg-[radial-gradient(circle_at_top,rgba(26,150,210,0.14),transparent_25%),linear-gradient(180deg,#07111a,#07111a)] pt-[90px] text-white"
             >
               <div className="mx-auto max-w-[1680px] px-5 pb-10 pt-2 md:px-8">
                 <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
@@ -143,8 +144,8 @@ export default function TeamExperience({ selectedSlug }: { selectedSlug: string 
                     <div>
                       <div className="relative h-[350px] md:h-[440px]"><Portrait player={selectedPlayer} dark /></div>
                       <h2 className="mt-5 break-words text-[42px] font-black uppercase leading-[0.95] tracking-[-0.04em] md:text-[60px]">{selectedPlayer.fullName}</h2>
-                      <div className="mt-4 text-[24px] font-black uppercase text-[#f2a321]">{selectedPlayer.position}</div>
-                      {selectedPlayer.captain && <div className="mt-2 text-sm font-bold uppercase tracking-widest text-[#f2a321]">Captain</div>}
+                      <div className="mt-4 text-[24px] font-black uppercase text-[#f9ba32]">{selectedPlayer.position}</div>
+                      {selectedPlayer.captain && <div className="mt-2 text-sm font-bold uppercase tracking-widest text-[#f9ba32]">Captain</div>}
                       <div className="mt-6 space-y-2 text-[15px] text-white/70">
                         <p>Preferred foot: <span className="text-white">{selectedPlayer.foot ?? "Not specified"}</span></p>
                         <p>Height: <span className="text-white">{selectedPlayer.height ? `${selectedPlayer.height} cm` : "Not specified"}</span></p>

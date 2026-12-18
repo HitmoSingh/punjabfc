@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Punjab F.C. — brand layer, loaded on every page (import in app/layout.tsx)
+   Source: club brand sheets "Logo breakdown", "Color scheme", "Logo color variations"
+   ========================================================================== */
+
+:root {
+  /* Official palette */
+  --orange: #f27c27;      /* Punjab Orange · passion, courage, unity */
+  --gold: #f9ba32;        /* Punjab Gold · heritage, pride, radiance */
+  --blue: #0000a7;        /* Royal Blue · strength, discipline, resilience */
+  --white: #fffefe;       /* Pure White · unity, clarity, togetherness */
+
+  /* Working tones */
+  --blue2: #3a4bff;       /* Royal Blue made readable on black (text, small marks) */
+  --bg: #050505;          /* page ground */
+  --ink: #fffefe;         /* main text */
+  --mute: #a9a6a0;        /* secondary text */
+  --card: #0c0c0c;        /* tiles */
+  --line: rgba(249, 186, 50, 0.2);
+
+  /* Signature line: orange → gold → royal blue (under labels, top of footer, scroll bar) */
+  --brand: linear-gradient(90deg, #f27c27, #f9ba32 50%, #0000a7);
+}
+
+html { scroll-padding-top: 120px; }
+body { font-family: var(--font-montserrat), system-ui, sans-serif; }
+
+/* --- Reusable brand pieces (any page) ----------------------------------- */
+
+/* Small tracked label followed by the signature line: <p class="pfc-eyebrow">Punjab FC</p> */
+.pfc-eyebrow {
+  margin: 0; display: flex; align-items: center; gap: 16px;
+  font-size: 12px; font-weight: 700; letter-spacing: .42em; text-transform: uppercase; color: var(--ink);
+}
+.pfc-eyebrow::after { content: ""; flex: 0 0 70px; height: 3px; border-radius: 2px; background: var(--brand); }
+
+/* Section title: white line + gold line, orange→gold bar on the left
+   <h2 class="pfc-title">The crest<br><span>breakdown</span></h2> */
+.pfc-title {
+  position: relative; margin: 0; padding-left: 26px;
+  font-family: var(--font-anton), Impact, sans-serif; font-weight: 400; text-transform: uppercase; line-height: .9;
+}
+.pfc-title::before {
+  content: ""; position: absolute; left: 0; top: .06em; bottom: .06em; width: 5px; border-radius: 3px;
+  background: linear-gradient(180deg, var(--orange), var(--gold));
+}
+.pfc-title span { color: var(--gold); }
+
+/* #TogetherWeRoar signature: <p class="pfc-script">#TogetherWe<b>Roar</b></p> */
+.pfc-script { font-family: var(--font-script), cursive; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.pfc-script b { font-weight: 400; color: var(--gold); }
+
+/* --- Footer (components/footer.tsx) --------------------------------------- */
+.pfc-foot { position: relative; margin-top: 90px; background: #030303; overflow: hidden; color: var(--ink); }
+.pfc-foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--brand); }
+.pfc-foot .wrap { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 56px); }
+.pfc-foot .brush { position: absolute; right: 0; bottom: 0; width: min(420px, 40vw); transform: scaleX(-1); opacity: .7; pointer-events: none; }
+.pfc-foot .fgrid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 36px; padding-block: 64px 48px; }
+.pfc-foot .fbrand { display: flex; align-items: center; gap: 14px; color: var(--ink); }
+.pfc-foot .fbrand img { width: 56px; height: 56px; object-fit: contain; }
+.pfc-foot .fbrand span { font-family: var(--font-anton), Impact, sans-serif; font-size: 24px; letter-spacing: .08em; }
+.pfc-foot h3 { margin: 18px 0 0; font-family: var(--font-anton), Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase; }
+.pfc-foot h3 em { font-style: normal; color: var(--gold); }
+.pfc-foot .lead { margin: 14px 0 0; max-width: 420px; font-size: 14px; line-height: 1.8; color: rgba(255, 254, 254, .58); }
+.pfc-foot .h { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: rgba(255, 254, 254, .4); }
+.pfc-foot ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; font-size: 14px; }
+.pfc-foot li, .pfc-foot ul a { color: rgba(255, 254, 254, .7); transition: color .2s; }
+.pfc-foot ul a:hover { color: var(--gold); }
+.pfc-foot .fscript { position: absolute; right: clamp(18px, 4vw, 56px); bottom: 84px; z-index: 2; margin: 0; font-size: clamp(30px, 3.4vw, 46px); color: rgba(255, 254, 254, .9); }
+.pfc-foot .fbot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding-block: 22px 34px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 12px; color: rgba(255, 254, 254, .45); }
+.pfc-foot .partners { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+.pfc-foot .partners b { font-weight: 700; letter-spacing: .24em; text-transform: uppercase; font-size: 11px; color: rgba(255, 254, 254, .35); }
+.pfc-foot .partners span { color: rgba(255, 254, 254, .75); font-weight: 600; }
+@media (max-width: 900px) {
+  .pfc-foot .fgrid { grid-template-columns: 1fr 1fr; }
+  .pfc-foot .fgrid > div:first-child { grid-column: 1 / -1; }
+  .pfc-foot .fscript { position: static; text-align: center; margin: 0 0 20px; }
+}

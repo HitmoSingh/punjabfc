@@ -31,7 +31,7 @@ const trophies: Trophy[] = [
     location: "Den Haag, Netherlands",
     category: "International",
     shortLabel: "DH26",
-    accent: "#f2a321",
+    accent: "#f9ba32",
     result: "Winners",
     description:
       "First prize at the 9th Mela of the Indian Sports & Cultural Club in Den Haag. A title won abroad, against the Desi teams of the Netherlands.",
@@ -73,7 +73,7 @@ const trophies: Trophy[] = [
     location: "Borgonato, Italy",
     category: "International",
     shortLabel: "BS25",
-    accent: "#f2a321",
+    accent: "#f9ba32",
     result: "First participation",
     description:
       "Punjab F.C.’s first appearance at the Diamond Club Brescia tournament, in its 10th edition, played over two days in Borgonato, near Brescia. The squad did not reach the knockout stage, but came home with a participation trophy and a first taste of Italian football.",
@@ -200,7 +200,7 @@ const trophies: Trophy[] = [
     location: "Amsterdam, Netherlands",
     category: "International",
     shortLabel: "AM23",
-    accent: "#f2a321",
+    accent: "#f9ba32",
     result: "3rd place",
     description:
       "Third prize at the 2023 Punjab Overseas Sports Club tournament in Amsterdam, the start of a long story between the club and the Dutch Desi scene.",
@@ -221,7 +221,7 @@ const trophies: Trophy[] = [
     location: "Malakoff, France",
     category: "National",
     shortLabel: "MK23",
-    accent: "#f2a321",
+    accent: "#f9ba32",
     result: "Winners",
     description:
       "Winners of the 2023 Indo French Football Tournament in Malakoff, on the edge of Paris, where the Indian and French football communities meet.",
@@ -281,7 +281,7 @@ const trophies: Trophy[] = [
     location: "France",
     category: "National",
     shortLabel: "MM22",
-    accent: "#f2a321",
+    accent: "#f9ba32",
     result: "Winners",
     description:
       "Winners of the 2022 annual tournament held in the sweet memory of the martyrs, presented by Punjab Sports Club France.",
@@ -343,7 +343,7 @@ export default function AchievementsPage() {
   return (
     <main className="min-h-screen bg-[#05070b] text-white">
       <section className="relative overflow-hidden border-b border-white/8 px-6 pb-16 pt-28 md:px-10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(242,163,33,0.12),transparent_24%),radial-gradient(circle_at_bottom_right,rgba(47,95,255,0.10),transparent_20%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(249,186,50,0.12),transparent_24%),radial-gradient(circle_at_bottom_right,rgba(47,95,255,0.10),transparent_20%)]" />
         <div className="absolute inset-0 opacity-[0.05] [background-image:linear-gradient(rgba(255,255,255,.75)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.75)_1px,transparent_1px)] [background-size:120px_120px]" />
 
         <div className="relative mx-auto max-w-[1500px]">
@@ -353,11 +353,11 @@ export default function AchievementsPage() {
             transition={{ duration: 0.45 }}
             className="max-w-[760px]"
           >
-            <div className="text-[11px] font-bold uppercase tracking-[0.32em] text-[#f2a321]">
+            <div className="text-[11px] font-bold uppercase tracking-[0.32em] text-[#f9ba32]">
               Trophies
             </div>
             <h1 className="mt-4 text-[44px] font-black uppercase leading-[0.92] tracking-[-0.04em] md:text-[76px]">
-              14 trophies. <span className="text-[#f2a321]">One identity.</span>
+              14 trophies. <span className="text-[#f9ba32]">One identity.</span>
             </h1>
             <p className="mt-5 max-w-[720px] text-[15px] leading-8 text-white/62 md:text-[17px]">
               From Paris to Amsterdam, Den Haag, Antwerp and Brescia: explore the 14 trophies
@@ -368,7 +368,7 @@ export default function AchievementsPage() {
           <div className="mt-12">
             <div className="relative h-[520px] overflow-hidden rounded-[28px] border border-white/8 bg-[#0a0d13] shadow-[0_20px_80px_rgba(0,0,0,0.35)]">
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),transparent_18%,transparent_78%,rgba(255,255,255,0.02))]" />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(242,163,33,0.08),transparent_28%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(249,186,50,0.08),transparent_28%)]" />
 
               <div className="absolute left-5 top-5 z-30 flex gap-3">
                 <button
@@ -530,7 +530,7 @@ export default function AchievementsPage() {
               <div className="border-t border-white/8 px-6 pb-8 pt-2 md:px-8">
                 <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
                   <div>
-                    <div className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#f2a321]">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#f9ba32]">
                       Description
                     </div>
                     <p className="mt-5 max-w-[680px] text-[15px] leading-8 text-white/64">
@@ -539,7 +539,7 @@ export default function AchievementsPage() {
 
                     {active.facts.length > 0 && (
                       <>
-                        <div className="mt-10 text-[11px] font-bold uppercase tracking-[0.28em] text-[#f2a321]">
+                        <div className="mt-10 text-[11px] font-bold uppercase tracking-[0.28em] text-[#f9ba32]">
                           Key facts
                         </div>
                         <dl className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -562,12 +562,12 @@ export default function AchievementsPage() {
                   </div>
 
                   <div>
-                    <div className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#f2a321]">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#f9ba32]">
                       {active.gallery.length > 0 ? "Tournament gallery" : "The trophy"}
                     </div>
 
                     {active.gallery.length === 0 ? (
-                      <div className="relative mt-5 h-[520px] overflow-hidden rounded-[18px] border border-white/8 bg-[radial-gradient(circle_at_50%_40%,rgba(242,163,33,0.14),#0b0e14_65%)]">
+                      <div className="relative mt-5 h-[520px] overflow-hidden rounded-[18px] border border-white/8 bg-[radial-gradient(circle_at_50%_40%,rgba(249,186,50,0.14),#0b0e14_65%)]">
                         <Image
                           src={active.cover}
                           alt={active.title}

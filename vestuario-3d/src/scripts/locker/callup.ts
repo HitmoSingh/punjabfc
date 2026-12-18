@@ -334,7 +334,7 @@ export class CallUp {
     const home = m.casa ? CLUB.name : m.rival, away = m.casa ? m.rival : CLUB.name;
     const versus = `${home} – ${away}`.toUpperCase();
     const where = [m.fecha, m.campo].filter(Boolean).join(' · ').toUpperCase();
-    const jornada = [m.jornada && `Journée ${m.jornada}`, CLUB.competition].filter(Boolean).join(' · ').toUpperCase();
+    const jornada = [m.jornada && `Matchday ${m.jornada}`, CLUB.competition].filter(Boolean).join(' · ').toUpperCase();
 
     ctx.save();
     // viñeta, como en la web
@@ -401,7 +401,7 @@ export class CallUp {
       ctx.scale(s, s);
       this.text(beat.section.label.toUpperCase(), 0, 0, { size: 170 * u, color: OG.gold, max: W - 100 * u });
       const n = beat.section.players.length;
-      this.text(`${n} ${n === 1 ? 'joueur' : 'joueurs'}`.toUpperCase(), 0, 70 * u, { size: 28 * u, mono: true, spacing: 8 * u, alpha: 0.8 });
+      this.text(`${n} ${n === 1 ? 'player' : 'players'}`.toUpperCase(), 0, 70 * u, { size: 28 * u, mono: true, spacing: 8 * u, alpha: 0.8 });
       ctx.restore();
     }
 
@@ -439,7 +439,7 @@ export class CallUp {
       ctx.globalAlpha = outro;
       const rise = (1 - easeOut(outro)) * 30 * u;
       this.image(this.crest, W / 2, 120 * u - rise, 200 * u, 'center');
-      this.text(`${total} CONVOQUÉS`, W / 2, H - 330 * u + rise, { size: 140 * u, max: W - 120 * u });
+      this.text(`${total} CALLED UP`, W / 2, H - 330 * u + rise, { size: 140 * u, max: W - 120 * u });
       this.text(versus, W / 2, H - 250 * u + rise, { size: 46 * u, max: W - 120 * u });
       this.text([where, jornada].filter(Boolean).join(' · '), W / 2, H - 205 * u + rise, { size: 22 * u, mono: true, spacing: 3 * u, alpha: 0.72, max: W - 120 * u });
       this.text(CLUB.callup.cheer.toUpperCase(), W / 2, H - 140 * u + rise, { size: 30 * u, mono: true, color: OG.gold, spacing: 7 * u, max: W - 120 * u });
@@ -447,7 +447,7 @@ export class CallUp {
 
     // firma
     ctx.globalAlpha = 0.5;
-    this.text(`Vestiaire 3D · ${new URL(CLUB.site).host}`.toUpperCase(), W / 2, H - 64 * u, { size: 19 * u, mono: true, spacing: 4 * u });
+    this.text(`3D Locker Room · ${new URL(CLUB.site).host}`.toUpperCase(), W / 2, H - 64 * u, { size: 19 * u, mono: true, spacing: 4 * u });
     ctx.restore();
   }
 

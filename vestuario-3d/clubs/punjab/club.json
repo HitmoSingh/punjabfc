@@ -1,18 +1,18 @@
 {
   "id": "punjab",
   "site": "https://fcpunjab.club",
-  "season": "2025/26",
+  "season": "2026/27",
   "name": "Punjab F.C.",
-  "of": "du Punjab F.C.",
-  "siteName": "Le vestiaire du Punjab F.C. en 3D",
-  "description": "Entrez dans le vestiaire : les maillots du Punjab F.C. {season} en 3D, un par joueur.",
+  "of": "of Punjab F.C.",
+  "siteName": "The Punjab F.C. 3D Locker Room",
+  "description": "Step into the locker room: the Punjab F.C. {season} shirts in 3D, one for every player.",
   "competition": "Paris",
   "stadium": "Paris",
   "crest": {
     "src": "/escudo/punjab.png",
     "width": 1200,
     "height": 1133,
-    "alt": "Écusson du Punjab F.C."
+    "alt": "Punjab F.C. crest"
   },
   "wordmark": {
     "src": "/escudo/punjab-logotipo.svg",
@@ -22,10 +22,10 @@
   "copyright": "© 2026 · Punjab F.C. · Paris",
     "ticker": [
     "Punjab F.C.",
-    "Effectif {season}",
-    "315 buts en 2025/26",
-    "61 % de victoires",
-    "14 trophées",
+    "Squad {season}",
+    "315 goals in 2025/26",
+    "61% wins in 2025/26",
+    "14 trophies",
     "Punjab to Paris",
     "Pride. Identity. Heritage."
   ],
@@ -66,7 +66,7 @@
     "product": "/contact",
     "cart": "/contact",
     "properties": {
-      "sujet": "Maillot {number} | {name}"
+      "sujet": "Shirt {number} | {name}"
     },
     "sizes": [
       {
@@ -177,15 +177,15 @@
     "band": "#1a1a1f",
     "text": "#f5f7fb",
     "gold": "#f2a321",
-    "footer": "Vestiaire 3D · Punjab F.C. · Paris",
+    "footer": "3D Locker Room · Punjab F.C. · Paris",
     "wordmarkWidth": 232
   },
   "callup": {
-    "cheer": "Allez Punjab !",
+    "cheer": "Come on Punjab!",
     "next": {
-      "rival": "Adversaire",
+      "rival": "Opponent",
       "jornada": "12",
-      "fecha": "Dim 14 déc",
+      "fecha": "Sun 14 Dec",
       "campo": "Paris",
       "casa": true
     }

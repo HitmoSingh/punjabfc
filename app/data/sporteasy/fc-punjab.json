@@ -3,14 +3,14 @@
   "name": "Fc Punjab",
   "url": "https://fc-punjab1.sporteasy.net",
   "season": "2026-2027",
-  "updatedAt": "2026-12-12T15:44:17.505Z",
+  "updatedAt": "2026-12-15T10:04:33.821Z",
   "players": [
     {
       "slug": "mohit-singh",
       "firstName": "Mohit",
       "lastName": "Singh",
       "displayName": "Mohit Singh",
-      "played": 17,
+      "played": 18,
       "wins": 11,
       "draws": 2,
       "losses": 3,
@@ -82,7 +82,7 @@
       "firstName": "Gurnav",
       "lastName": "Singh",
       "displayName": "Gurnav Singh",
-      "played": 14,
+      "played": 15,
       "wins": 9,
       "draws": 2,
       "losses": 2,
@@ -92,6 +92,30 @@
       "rating": {
         "avg": 5.09,
         "max": 8,
+        "min": 2
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": "kenny-virk",
+      "firstName": "Kenny",
+      "lastName": "Virk",
+      "displayName": "Kenny Virk",
+      "played": 14,
+      "wins": 8,
+      "draws": 1,
+      "losses": 2,
+      "goals": 4,
+      "assists": 15,
+      "motm": 0,
+      "rating": {
+        "avg": 5.56,
+        "max": 7.5,
         "min": 2
       },
       "cards": {
@@ -126,35 +150,11 @@
       }
     },
     {
-      "slug": "kenny-virk",
-      "firstName": "Kenny",
-      "lastName": "Virk",
-      "displayName": "Kenny Virk",
-      "played": 13,
-      "wins": 8,
-      "draws": 1,
-      "losses": 2,
-      "goals": 4,
-      "assists": 15,
-      "motm": 0,
-      "rating": {
-        "avg": 5.56,
-        "max": 7.5,
-        "min": 2
-      },
-      "cards": {
-        "yellow": 0,
-        "red": 0,
-        "white": 0,
-        "blue": 0
-      }
-    },
-    {
       "slug": "gurdit-sandhu",
       "firstName": "Gurdit",
       "lastName": "Sandhu",
       "displayName": "Gurdit Sandhu",
-      "played": 12,
+      "played": 13,
       "wins": 9,
       "draws": 1,
       "losses": 2,
@@ -250,7 +250,7 @@
       "firstName": "Karan",
       "lastName": "Gouss",
       "displayName": "Karan Gouss",
-      "played": 7,
+      "played": 8,
       "wins": 4,
       "draws": 1,
       "losses": 2,
@@ -274,7 +274,7 @@
       "firstName": "Sahej",
       "lastName": "Singh",
       "displayName": "Sahej Singh",
-      "played": 7,
+      "played": 8,
       "wins": 4,
       "draws": 1,
       "losses": 1,
@@ -298,7 +298,7 @@
       "firstName": "Sanjeet",
       "lastName": "Singh",
       "displayName": "Sanjeet Singh",
-      "played": 7,
+      "played": 8,
       "wins": 3,
       "draws": 0,
       "losses": 2,
@@ -358,6 +358,26 @@
         "max": 6.5,
         "min": 2.5
       },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Imran",
+      "lastName": "Safi",
+      "displayName": "Imran Safi",
+      "played": 2,
+      "wins": 1,
+      "draws": 0,
+      "losses": 0,
+      "goals": 0,
+      "assists": 0,
+      "motm": 0,
+      "rating": null,
       "cards": {
         "yellow": 0,
         "red": 0,
@@ -482,26 +502,6 @@
       }
     },
     {
-      "slug": null,
-      "firstName": "Imran",
-      "lastName": "Safi",
-      "displayName": "Imran Safi",
-      "played": 1,
-      "wins": 1,
-      "draws": 0,
-      "losses": 0,
-      "goals": 0,
-      "assists": 0,
-      "motm": 0,
-      "rating": null,
-      "cards": {
-        "yellow": 0,
-        "red": 0,
-        "white": 0,
-        "blue": 0
-      }
-    },
-    {
       "slug": "keertis",
       "firstName": "Keerthis",
       "lastName": "Ganesalingam",
@@ -518,6 +518,26 @@
         "max": 6.5,
         "min": 6.5
       },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
+      "firstName": "Manjot",
+      "lastName": "Singh",
+      "displayName": "Manjot Singh",
+      "played": 1,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "goals": 0,
+      "assists": 0,
+      "motm": 0,
+      "rating": null,
       "cards": {
         "yellow": 0,
         "red": 0,

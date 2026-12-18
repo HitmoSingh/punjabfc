@@ -5,9 +5,10 @@ Le propriétaire (Mohit) travaille en français : réponds en français. **Le si
 
 ## Stack
 - Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4, Framer Motion, Three.js.
+- Navbar et footer communs, rendus une seule fois dans `app/layout.tsx` ; liens dans `NAV_LINKS` (`lib/home-data.ts`, « Stats » rajouté par rapport au brief).
 - Pages : `/` (home), `/achievements`, `/team` et `/team/[slug]`, `/story`, `/contact`, `/maillots`.
 - Données joueurs : `app/data/players.ts`.
-- Couleurs : fond `#05070b`, or `#f2a321`, surfaces `#10141d`. Nom du club : toujours « Punjab F.C. » (pas « FC Punjab »).
+- Couleurs (DA du club, brief HOME.md) : fond `#050505`, or `#f9ba32` (l'ancien `#f2a321` est banni), orange `#f27c27`, bleu `#0000a7` (fond/halos uniquement ; texte bleu sur noir = `#3a4bff`), surfaces `#10141d`. Tokens et classes `.pfc-eyebrow`, `.pfc-title`, `.pfc-script` dans `app/brand.css`. Polices : Anton (titres), Montserrat (texte), Bebas Neue, Baloo Paaji 2 (gurmukhi), Yellowtail (script), chargées dans `app/layout.tsx`. Nom du club : toujours « Punjab F.C. » (pas « FC Punjab »).
 - `next.config.ts` : `devIndicators: false` et rewrites `/vestiaire` → `public/vestiaire/.../index.html`.
 - Hébergement : pas encore décidé. Le code n'est pas encore sur GitHub (dépôt **privé** obligatoire, voir licence ci-dessous).
 
@@ -16,7 +17,8 @@ Projet Astro acheté à Bellostas Studio, adapté au Punjab. Guide complet : `ve
 - `npm run vestiaire` (à la racine du site) le compile dans `public/vestiaire`, affiché sur `/maillots` (iframe) et `/vestiaire`.
 - Club : `vestuario-3d/clubs/punjab/` (`club.json`, `squad.ts`, `stats.ts`, `kit.json`, `theme.css`).
 - Licence : code non redistribuable, **jamais dans un dépôt public**. Le crédit Bellostas a été retiré du pied de page (autorisé).
-- Interface du vestiaire encore en français : à passer en anglais.
+- Interface du vestiaire en anglais depuis le 18/12/2026 (layout, convocation, 404, images de partage, `club.json`, postes et pieds dans `squad.ts`). Le message pré-rempli de `/contact` est aussi en anglais. Paramètre de partage du personnaliseur : `?name=` (`?nom=` encore lu).
+- Dans le site (iframe de `/maillots`), l'en-tête du vestiaire masque écusson et logo (déjà dans la navbar) et affiche « The 3D Locker Room » : classes `standalone-only` / `embedded-only` dans `src/layouts/Vestuario.astro`, activées par `data-embedded` sur `<html>`. En plein écran (`/vestiaire`), en-tête complet. Saison du vestiaire : 2026/27 (`club.json`). Les stats de la fiche joueur (`stats.ts`) restent celles de 2025/26 et sont affichées comme telles (« 2025/26 season »).
 - Maillots générés depuis les maquettes (`clubs/punjab/fotos/`) par `tools/punjab/kit_mockup.py`, `digits.py`, `font.py`, `brand.py`.
 
 ### Défauts connus du vestiaire (en attente d'éléments du club)
@@ -103,9 +105,13 @@ Les 14 vrais trophées, du plus récent au plus ancien, relevés sur les plaques
 En anglais depuis le 12/12/2026, y compris les données de `players.ts` (postes : Goalkeeper, Centre-back, Right-back, Left-back, Defensive/Central/Attacking midfielder, Right/Left winger, Striker ; pied : Right/Left/Both ; statut : Active/Injured/Pending). La fiche joueur affiche encore les stats 2025/26 saisies à la main.
 
 ## CSS
-Mobile (revu le 12/12/2026, testé à 360 et 390 px) : grands titres toujours en taille responsive (ex. `text-[34px] sm:text-[46px] lg:text-[54px]`), jamais une taille fixe > 36 px seule ; grilles à une colonne sur mobile avec `grid-cols-1` et `min-w-0` sur les enfants (sinon un mot long élargit la colonne). En-tête : 72 px sous `xl`, 110/82 px au-dessus ; le menu mobile contient « Join the club ».
-Titres « Punjab to Paris » (home et Our Story) : « Punjab » écrit ਪੰਜਾਬ en or `#f2a321`, police Noto Sans Gurmukhi (`app/fonts.ts`, `tracking-normal` obligatoire), « Paris » en bleu `#1238ff`, `aria-label` en anglais sur le titre.
+Défilement fluide : Lenis (`components/SmoothScroll.tsx`, monté dans `app/layout.tsx`), piloté par le ticker GSAP pour rester synchro avec ScrollTrigger. Désactivé si « mouvement réduit » ; tactile = défilement natif. Pas de `scroll-behavior: smooth` en CSS (conflit). Un bloc qui défile dans la page (modale, liste) doit porter `data-lenis-prevent`. Liens `#section` gérés par SmoothScroll (cible re-mesurée à l'arrivée) ; l'écart sous l'en-tête vient de `scroll-padding-top: 120px` (`brand.css`), ne pas ajouter d'offset.
+Mobile (revu le 12/12/2026, testé à 360 et 390 px) : grands titres toujours en taille responsive (ex. `text-[34px] sm:text-[46px] lg:text-[54px]`), jamais une taille fixe > 36 px seule ; grilles à une colonne sur mobile avec `grid-cols-1` et `min-w-0` sur les enfants (sinon un mot long élargit la colonne). En-tête : 82 px, 72 px une fois la page défilée.
+Titres « Punjab to Paris » (home et Our Story) : « Punjab » écrit ਪੰਜਾਬ en or, police Baloo Paaji 2 (`var(--font-baloo)`, `tracking-normal`, ne jamais découper le mot lettre par lettre), « Paris » en `#3a4bff`, `aria-label` en anglais sur le titre.
 Dans `app/globals.css`, les règles de base (`a { color: inherit }`…) doivent rester dans `@layer base`. Écrites hors couche, elles écrasent les classes Tailwind 4 (`text-white` sur un lien était ignoré : bouton noir sur noir).
+
+## Home animée (`/`, intégrée le 18/12/2026 d'après HOME.md)
+Sections dans `components/home/`, animations GSAP + ScrollTrigger dans `HomeMotion.tsx` (dernier enfant de `<main className="pfc-home">`, sections créées **dans l'ordre de la page**, sinon vides au scroll), styles dans `app/home.css`, médias dans `public/home/`. Contenu modifiable dans `lib/home-data.ts` : `NEXT_MATCH` (null = « to be announced »), `DFT_NEXT`, `TEAMS` (chiffres SportEasy en dur au 12/12/2026, à brancher sur `app/data/sporteasy`). Vidéos scrubbées : encoder avec `-g 1` (voir brief). Responsive home vérifié le 18/12/2026 (360 à 1440 px) : la section écusson est épinglée, donc sur mobile/tablette elle doit tenir sur un écran (écusson réduit, seul l'élément actif affiche son texte, règles `@media(max-width:860px)` de `home.css`) ; points de navigation latéraux masqués sous 1024 px ; chiffres de la saison en 1/2/4 colonnes. Étagère des trophées (`TrophyShelf`) : 4 colonnes (2 sur mobile), sans décalage au défilement (il faisait flotter les coupes au-dessus de la ligne).
 
 ## Autres idées en attente
 Home : prochain match et compte à rebours (iCal), derniers résultats, meilleurs buteurs, section DFT, fil Instagram, logos partenaires, vrai formulaire « Rejoindre le club ».

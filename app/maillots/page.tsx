@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 // Il s'affiche ici sous le menu du site ; il reste aussi accessible en plein écran sur /vestiaire.
 export default function MaillotsPage() {
   return (
-    <main className="h-[calc(100dvh-110px)] w-full overflow-hidden bg-[#05070b]">
+    <main className="h-[calc(100dvh-82px)] w-full overflow-hidden bg-[#05070b]">
       <iframe
         src="/vestiaire"
         title="Punjab F.C. · Vestiaire 3D"

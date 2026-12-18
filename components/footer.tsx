@@ -1,45 +1,72 @@
-import Link from 'next/link';
+import Link from "next/link"
+import { CLUB_EMAIL, INSTAGRAM, NAV_LINKS, PARTNERS } from "@/lib/home-data"
 
-export function Footer() {
+// Site-wide footer (rendered once in app/layout.tsx). Styles: app/brand.css, section "Footer".
+export default function Footer() {
+  const pages = NAV_LINKS.filter((l) => ["/", "/achievements", "/team", "/stats", "/maillots"].includes(l.href))
   return (
-    <footer className="border-t border-white/8 bg-black/30">
-      <div className="container-shell grid gap-8 py-12 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+    <footer className="pfc-foot">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="brush" src="/home/brush-bl.png" alt="" aria-hidden />
+      <div className="wrap fgrid">
         <div>
-          <div className="text-xs uppercase tracking-[0.3em] text-[#f2a321]">FC Punjab</div>
-          <h3 className="mt-3 text-2xl font-semibold text-white">From Punjab to Paris.</h3>
-          <p className="mt-3 max-w-md text-sm leading-7 text-white/55">
-            A concept club identity built around heritage, ambition and community. This starter project is designed
-            to match your Figma direction with a premium sports aesthetic.
+          <Link className="fbrand" href="/">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/logopfc.png" alt="Punjab F.C. crest" />
+            <span>PUNJAB F.C.</span>
+          </Link>
+          <h3>
+            From Punjab <em>to Paris.</em>
+          </h3>
+          <p className="lead">
+            Founded in 2015, Punjab F.C. brings the Punjabi community of Paris together around one shirt: two teams, the
+            FSGT season and the biggest Desi tournaments in Europe.
           </p>
         </div>
 
         <div>
-          <div className="text-xs uppercase tracking-[0.25em] text-white/40">Navigation</div>
-          <div className="mt-4 flex flex-col gap-3 text-sm text-white/65">
-            <Link href="/">Home</Link>
-            <Link href="/achievements">Achievements</Link>
-            <Link href="/team">The Team</Link>
-          </div>
+          <p className="h">Navigation</p>
+          <ul>
+            {pages.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div>
-          <div className="text-xs uppercase tracking-[0.25em] text-white/40">Club</div>
-          <div className="mt-4 flex flex-col gap-3 text-sm text-white/65">
-            <Link href="/story">Our Story</Link>
-            <Link href="/contact">Contact</Link>
-            <a href="#">Academy</a>
-          </div>
+          <p className="h">Club</p>
+          <ul>
+            <li><Link href="/story">Our Story</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
+            <li><a href={INSTAGRAM.url} target="_blank" rel="noreferrer">Instagram · {INSTAGRAM.handle}</a></li>
+          </ul>
         </div>
 
         <div>
-          <div className="text-xs uppercase tracking-[0.25em] text-white/40">Headquarters</div>
-          <div className="mt-4 space-y-3 text-sm leading-7 text-white/65">
-            <p>Paris, France</p>
-            <p><a href="mailto:engagez@punjabfc.fr" className="hover:text-white">engagez@punjabfc.fr</a></p>
-            <p>Mon — Fri / 9:00 — 18:00</p>
-          </div>
+          <p className="h">Headquarters</p>
+          <ul>
+            <li>Paris, France</li>
+            <li><a href={`mailto:${CLUB_EMAIL}`}>{CLUB_EMAIL}</a></li>
+            <li>Our roots · Our city · Our team</li>
+          </ul>
+        </div>
+      </div>
+
+      <p className="pfc-script fscript">
+        #TogetherWe<b>Roar</b>
+      </p>
+
+      <div className="wrap fbot">
+        <span>© {new Date().getFullYear()} Punjab F.C. · Paris</span>
+        <div className="partners">
+          <b>Partners</b>
+          {PARTNERS.map((p) => (
+            <span key={p}>{p}</span>
+          ))}
         </div>
       </div>
     </footer>
-  );
+  )
 }

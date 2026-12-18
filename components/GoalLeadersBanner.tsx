@@ -249,7 +249,7 @@ export default function GoalLeadersBanner() {
       <div className="overflow-hidden rounded-[24px] border border-white/8 bg-[radial-gradient(circle_at_top,rgba(85,130,255,0.10),transparent_24%),linear-gradient(180deg,#0b1118,#0a0f15)] px-6 py-8 shadow-[0_24px_80px_rgba(0,0,0,0.30)] md:px-10 md:py-12">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#f2a321]">
+            <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#f9ba32]">
               Goal leaders
             </div>
             <h2 className="mt-3 text-[36px] font-black uppercase leading-[0.92] tracking-[-0.04em] text-white md:text-[62px]">
@@ -266,7 +266,7 @@ export default function GoalLeadersBanner() {
             className="inline-flex items-center gap-3 rounded-md border border-white/10 bg-white/5 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-white transition hover:bg-white/10"
           >
             View full squad
-            <span className="text-[#f2a321]">→</span>
+            <span className="text-[#f9ba32]">→</span>
           </Link>
         </div>
 

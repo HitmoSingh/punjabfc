@@ -23,12 +23,12 @@ const abs = (path: string) => new URL(base + path, Astro.site ?? Astro.url.origi
 const title = player
   ? `${`${player.nombre} ${player.apellido}`.trim()} · N°${player.dorsal} · ${CLUB.name} ${SEASON}`
   : custom
-    ? `Personnalise ton maillot · ${CLUB.name} ${SEASON}`
-    : `${CLUB.siteName} · Effectif ${SEASON}`;
+    ? `Customise your shirt · ${CLUB.name} ${SEASON}`
+    : `${CLUB.siteName} · Squad ${SEASON}`;
 const description = player
-  ? `Le maillot de ${`${player.nombre} ${player.apellido}`.trim()} (${player.rol.toLowerCase()}, n°${player.dorsal}) dans le vestiaire 3D ${CLUB.of} ${SEASON}.`
+  ? `${`${player.nombre} ${player.apellido}`.trim()}'s shirt (${player.rol.toLowerCase()}, no. ${player.dorsal}) in the ${CLUB.name} 3D locker room, ${SEASON}.`
   : custom
-    ? `Mets ton nom et ton numéro sur le maillot ${CLUB.of} ${SEASON}, regarde-le en 3D et commande-le.`
+    ? `Put your name and number on the ${CLUB.name} ${SEASON} shirt, see it in 3D and order it.`
     : fill(CLUB.description);
 const image = abs(`/og/${player ? player.dorsal : 'vestuario'}.jpg`);
 const canonical = abs(player ? `/dorsal/${player.dorsal}/` : custom ? '/personaliza/' : '/');
@@ -56,8 +56,18 @@ const field =
 const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/55';
 ---
 
-<html lang="fr">
+<html lang="en">
   <head>
+    <!-- Affiché dans le site (iframe de /maillots) : la navbar du site porte déjà l'écusson et le nom du club. -->
+    <script is:inline>if (window.self !== window.top) document.documentElement.dataset.embedded = ""</script>
+    <style is:global>
+      html[data-embedded] .standalone-only { display: none !important; }
+      html:not([data-embedded]) .embedded-only { display: none !important; }
+      @media (min-width: 768px) {
+        html[data-embedded] .hud-header { grid-template-columns: 1fr auto; }
+        html[data-embedded] .hud-title { text-align: left; }
+      }
+    </style>
     <meta charset="utf-8" />
     <link rel="icon" type="image/png" href={`${base}/escudo/favicon.png`} />
     <link rel="apple-touch-icon" href={`${base}/escudo/apple-touch-icon.png`} />
@@ -73,7 +83,7 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content={CLUB.siteName} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -95,7 +105,7 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
         id="stage"
         tabindex="0"
         class="absolute inset-0 h-full w-full touch-none outline-none"
-        aria-label="Vestiaire 3D avec les maillots de l'effectif. Utilise les flèches pour les parcourir et Entrée pour ouvrir la fiche."
+        aria-label="3D locker room with the squad's shirts. Use the arrow keys to browse them and Enter to open a player's card."
       ></canvas>
 
       <!-- viñeta -->
@@ -109,10 +119,10 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
       <header
         class:list={[
           hud,
-          'pointer-events-none absolute inset-x-0 top-0 z-[35] grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2.5 bg-gradient-to-b from-fondo from-[74%] to-transparent px-4 pb-8 pt-[max(0.75rem,env(safe-area-inset-top))] md:grid-cols-[1fr_auto_1fr] md:items-start md:px-8 md:pb-9 md:pt-6',
+          'hud-header pointer-events-none absolute inset-x-0 top-0 z-[35] grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2.5 bg-gradient-to-b from-fondo from-[74%] to-transparent px-4 pb-8 pt-[max(0.75rem,env(safe-area-inset-top))] md:grid-cols-[1fr_auto_1fr] md:items-start md:px-8 md:pb-9 md:pt-6',
         ]}
       >
-        <div class="flex items-center gap-2.5">
+        <div class="standalone-only flex items-center gap-2.5">
           <img
             src={`${base}${CLUB.crest.src}`}
             alt={CLUB.crest.alt}
@@ -121,30 +131,33 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
             class="h-10 w-auto drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] md:h-11"
           />
           <div class="hidden leading-none md:block">
-            <p class="font-display text-[15px] uppercase tracking-wide">Vestiaire</p>
+            <p class="font-display text-[15px] uppercase tracking-wide">Locker Room</p>
             <p class="mt-1 font-mono text-[9px] uppercase tracking-[0.22em] text-claro/60">{CLUB.stadium}</p>
           </div>
         </div>
 
-        <div class="min-w-0 md:text-center">
-          <h1>
+        <div class="hud-title min-w-0 md:text-center">
+          <h1 class="embedded-only font-display text-[1.35rem] uppercase leading-none tracking-wide min-[400px]:text-2xl md:text-4xl">
+            The 3D Locker Room
+          </h1>
+          <h1 class="standalone-only">
             <img src={`${base}${CLUB.wordmark.src}`} alt={CLUB.name} width={CLUB.wordmark.width} height={CLUB.wordmark.height} class="h-[1.35rem] w-auto max-w-full object-contain object-left min-[400px]:h-6 md:mx-auto md:h-9 md:object-center" />
           </h1>
           <p class="mt-1.5 truncate font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-dorado md:mt-2 md:text-[10px] md:tracking-[0.3em]">
-            Effectif {SEASON}<span class="hidden min-[400px]:inline"> · {CLUB.competition}</span>
+            Squad {SEASON}<span class="hidden min-[400px]:inline"> · {CLUB.competition}</span>
           </p>
         </div>
 
-        <nav class="contents md:flex md:flex-wrap md:items-center md:justify-end md:gap-1.5" aria-label="Rechercher et filtrer l'effectif">
+        <nav class="contents md:flex md:flex-wrap md:items-center md:justify-end md:gap-1.5" aria-label="Search and filter the squad">
           <div class="pointer-events-auto flex items-center gap-2 md:relative">
             {/* móvil: el personalizador vive aquí, solo con el lápiz; en escritorio va en el pie con su texto */}
-            <button data-personaliza class:list={[gold, 'h-10 w-10 shrink-0 md:hidden']} aria-label="Personnalise le tien" title="Personnalise le tien">
+            <button data-personaliza class:list={[gold, 'h-10 w-10 shrink-0 md:hidden']} aria-label="Customise yours" title="Customise yours">
               <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 13.5l1-3.5 7-7 2.5 2.5-7 7zM9.5 4l2.5 2.5"></path></svg>
             </button>
             <button
               id="search-toggle"
               class:list={[round, 'h-10 w-10 md:h-[30px] md:w-[30px]']}
-              aria-label="Rechercher un joueur"
+              aria-label="Search for a player"
               aria-expanded="false"
               aria-controls="search-panel"
             >
@@ -165,14 +178,14 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
                   role="combobox"
                   aria-controls="search-results"
                   aria-expanded="true"
-                  aria-label="Rechercher par nom ou numéro"
-                  placeholder="Nom ou numéro"
+                  aria-label="Search by name or number"
+                  placeholder="Name or number"
                   autocomplete="off"
                   autocapitalize="off"
                   enterkeyhint="go"
                   class="h-12 w-full min-w-0 select-text rounded-xl border border-white/15 bg-white/5 px-4 text-base text-claro outline-none placeholder:text-claro/40 focus:border-dorado md:h-auto md:rounded-lg md:px-3 md:py-2 md:text-sm"
                 />
-                <button id="search-close" class="h-12 shrink-0 px-2 font-mono text-[11px] uppercase tracking-[0.16em] text-claro/70 md:hidden">Fermer</button>
+                <button id="search-close" class="h-12 shrink-0 px-2 font-mono text-[11px] uppercase tracking-[0.16em] text-claro/70 md:hidden">Close</button>
               </div>
               <ul id="search-results" role="listbox" class="mt-2 min-h-0 flex-1 overflow-auto overscroll-contain md:mt-1.5 md:max-h-[52vh]"></ul>
             </div>
@@ -182,7 +195,7 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
             class="pointer-events-auto col-span-3 -mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] max-md:portrait:group-data-[card=open]/app:hidden md:col-span-1 md:mx-0 md:flex-wrap md:justify-end md:gap-1.5 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
           >
             <button class={pill} data-filter="" aria-pressed="true">
-              Tous <span class="opacity-50 md:hidden xl:inline">{SQUAD.length}</span>
+              All <span class="opacity-50 md:hidden xl:inline">{SQUAD.length}</span>
             </button>
             {
               POSITIONS.map((p) => (
@@ -241,7 +254,7 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
         <button
           id="card-close"
           class:list={[round, 'absolute right-3 top-3 z-10 h-10 w-10 bg-fondo/40 landscape:right-5 landscape:top-5 landscape:h-8 landscape:w-8']}
-          aria-label="Fermer"
+          aria-label="Close"
         >
           <svg viewBox="0 0 16 16" class="h-3.5 w-3.5 landscape:h-3 landscape:w-3" fill="none" stroke="currentColor" stroke-width="1.6"
             ><path d="M2 2l12 12M14 2L2 14"></path></svg
@@ -251,7 +264,7 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
         <!-- ───────────── ficha ───────────── -->
         <div class="group-data-[view=custom]/card:hidden">
           <p class="hidden font-mono text-[10px] uppercase tracking-[0.26em] text-claro/55 landscape:block">
-            Fiche <span id="card-pos" class="ml-2 rounded-full border border-dorado/60 px-2 py-0.5 text-dorado"></span>
+            Profile <span id="card-pos" class="ml-2 rounded-full border border-dorado/60 px-2 py-0.5 text-dorado"></span>
           </p>
 
           <div class="relative flex items-center gap-3.5 pr-12 landscape:mt-4 landscape:gap-4 landscape:pr-0">
@@ -276,24 +289,24 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
           <div class="mt-3 grid grid-cols-4 gap-1.5 landscape:mt-4">
             <div class={tile}>
               <p class="whitespace-nowrap font-display text-xl leading-none"><span id="st-pj"></span><span id="st-tit" class="ml-1 font-mono text-[9px] text-claro/50"></span></p>
-              <p class={tileLabel}>Matchs</p>
+              <p class={tileLabel}>Matches</p>
             </div>
             <div class={tile}>
               <p id="st-min" class="font-display text-xl leading-none"></p>
-              <p class={tileLabel}>Passes D.</p>
+              <p class={tileLabel}>Assists</p>
             </div>
             <div class={tile}>
               <p class="whitespace-nowrap font-display text-xl leading-none"><span id="st-goles"></span><span id="st-asist" class="ml-1 font-mono text-[9px] text-claro/50"></span></p>
-              <p id="st-goles-label" class={tileLabel}>Buts</p>
+              <p id="st-goles-label" class={tileLabel}>Goals</p>
             </div>
             <div class={tile}>
               <p class="whitespace-nowrap font-display text-xl leading-none"><span id="st-ta"></span><span id="st-tr" class="ml-1 font-mono text-[9px] text-claro/50"></span></p>
-              <p class={tileLabel}>Homme du match</p>
+              <p class={tileLabel}>Player of the match</p>
             </div>
           </div>
           <div class="mt-1.5 flex items-center justify-between gap-3">
             <p class="truncate font-mono text-[9px] uppercase tracking-[0.14em] text-claro/40 landscape:text-[8px]">
-              Saison {STATS_INFO.temporada} · {STATS_INFO.fuente}
+              {STATS_INFO.temporada} season · {STATS_INFO.fuente}
             </p>
             {/* en móvil la ficha abre compacta para que la camiseta se vea grande; el resto se despliega */}
             <button
@@ -303,8 +316,8 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
               aria-controls="card-data"
               class="-my-2 flex shrink-0 items-center gap-1 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-dorado landscape:hidden"
             >
-              <span class="group-data-[more=true]/card:hidden">Plus d'infos</span>
-              <span class="hidden group-data-[more=true]/card:inline">Moins</span>
+              <span class="group-data-[more=true]/card:hidden">More info</span>
+              <span class="hidden group-data-[more=true]/card:inline">Less</span>
               <svg viewBox="0 0 16 16" class="h-3 w-3 transition-transform group-data-[more=true]/card:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l5-5 5 5"></path></svg>
             </button>
           </div>
@@ -313,25 +326,25 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
             id="card-data"
             class="mt-2 grid grid-cols-2 portrait:group-data-[more=false]/card:hidden gap-x-5 border-t border-white/10 font-mono text-[11px] uppercase tracking-[0.12em] landscape:mt-4 landscape:grid-cols-1 landscape:tracking-[0.14em] [&>div]:flex [&>div]:flex-col [&>div]:gap-0.5 [&>div]:border-b [&>div]:border-white/10 [&>div]:py-1.5 landscape:[&>div]:flex-row landscape:[&>div]:justify-between landscape:[&>div]:gap-4 landscape:[&>div]:py-2 [&_dd]:truncate [&_dd]:text-claro landscape:[&_dd]:text-right [&_dt]:text-[9px] [&_dt]:text-claro/45 landscape:[&_dt]:text-[11px]"
           >
-            <div><dt>Poste</dt><dd id="card-rol"></dd></div>
-            <div><dt>Pied fort</dt><dd id="card-pie"></dd></div>
-            <div><dt>Taille</dt><dd id="card-altura"></dd></div>
-            <div><dt>Victoires</dt><dd id="card-vnd"></dd></div>
-            <div><dt>Note moyenne</dt><dd id="card-note"></dd></div>
+            <div><dt>Position</dt><dd id="card-rol"></dd></div>
+            <div><dt>Strong foot</dt><dd id="card-pie"></dd></div>
+            <div><dt>Height</dt><dd id="card-altura"></dd></div>
+            <div><dt>Wins</dt><dd id="card-vnd"></dd></div>
+            <div><dt>Avg rating</dt><dd id="card-note"></dd></div>
           </dl>
 
           <div class="mt-3 flex items-center gap-2 landscape:mt-4">
             <button id="card-custom" class:list={[gold, 'h-11 flex-1 px-4 landscape:h-9']}>
               <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 13.5l1-3.5 7-7 2.5 2.5-7 7zM9.5 4l2.5 2.5"></path></svg>
-              Avec mon nom
+              With my name
             </button>
-            <button id="card-share" class:list={[round, 'h-11 w-11 landscape:h-9 landscape:w-9']} aria-label="Partager ce maillot">
+            <button id="card-share" class:list={[round, 'h-11 w-11 landscape:h-9 landscape:w-9']} aria-label="Share this shirt">
               <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 10V2M5 4.5L8 1.5l3 3M3 8v5.5h10V8"></path></svg>
             </button>
-            <button id="card-prev" class:list={[round, 'h-11 w-11 landscape:h-9 landscape:w-9']} aria-label="Joueur précédent">
+            <button id="card-prev" class:list={[round, 'h-11 w-11 landscape:h-9 landscape:w-9']} aria-label="Previous player">
               <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2L4 8l6 6"></path></svg>
             </button>
-            <button id="card-next" class:list={[round, 'h-11 w-11 landscape:h-9 landscape:w-9']} aria-label="Joueur suivant">
+            <button id="card-next" class:list={[round, 'h-11 w-11 landscape:h-9 landscape:w-9']} aria-label="Next player">
               <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2l6 6-6 6"></path></svg>
             </button>
           </div>
@@ -339,17 +352,17 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
 
         <!-- ───────────── personalizador ───────────── -->
         <form id="custom-form" class="hidden group-data-[view=custom]/card:block" novalidate>
-          <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-dorado">Personnalisation</p>
-          <h2 class="mt-1 font-display text-3xl uppercase leading-none tracking-tight landscape:text-4xl">Fais-le à ton nom</h2>
+          <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-dorado">Customisation</p>
+          <h2 class="mt-1 font-display text-3xl uppercase leading-none tracking-tight landscape:text-4xl">Make it yours</h2>
 
           <div class="mt-3 grid grid-cols-[1fr_5.5rem] gap-2.5 landscape:mt-5">
             <label class={fieldLabel}>
-              Nom
+              Name
               <input
                 id="cu-name"
                 class={field}
                 maxlength={CLUB.lettering.maxName}
-                placeholder="Ton nom"
+                placeholder="Your name"
                 autocomplete="off"
                 autocapitalize="characters"
                 spellcheck="false"
@@ -357,16 +370,16 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
               />
             </label>
             <label class={fieldLabel}>
-              Numéro
+              Number
               <input id="cu-num" class:list={[field, 'text-center']} maxlength={CLUB.lettering.maxNumber} placeholder="12" inputmode="numeric" autocomplete="off" enterkeyhint="done" />
             </label>
           </div>
           <p class="mt-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-claro/40">
-            Jusqu'à {CLUB.lettering.maxName} lettres et {CLUB.lettering.maxNumber} chiffres
+            Up to {CLUB.lettering.maxName} letters and {CLUB.lettering.maxNumber} digits
           </p>
 
           <fieldset class="mt-3 landscape:mt-4">
-            <legend class={fieldLabel}>Taille</legend>
+            <legend class={fieldLabel}>Size</legend>
             <div class="mt-1.5 flex gap-1.5">
               {
                 STORE.sizes.map((s, i) => (
@@ -388,18 +401,18 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
             class:list={[gold, 'mt-4 h-12 w-full px-4 aria-disabled:pointer-events-none aria-disabled:opacity-40']}
           >
             <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2.5h2l1.5 8h7l1.3-5.5H5M6.5 13.5h.01M11.5 13.5h.01"></path></svg>
-            Commander ce maillot
+            Order this shirt
           </a>
           <p class="mt-2 text-[11px] leading-snug text-claro/50">
-            La page Contact s'ouvre avec ton nom, ton numéro et ta taille déjà remplis. Le club te recontacte pour le prix et le paiement.
+            The Contact page opens with your name, number and size already filled in. The club will get back to you about price and payment.
           </p>
           <div class="mt-3 flex items-center justify-between gap-3 border-t border-white/10 pt-3">
             <button id="cu-share" type="button" class="flex h-9 items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-claro/75 hover:text-claro">
               <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 10V2M5 4.5L8 1.5l3 3M3 8v5.5h10V8"></path></svg>
-              Partager
+              Share
             </button>
             <a href={STORE.product} target="_top" class="font-mono text-[10px] uppercase tracking-[0.16em] text-claro/55 underline underline-offset-4 hover:text-claro">
-              Contacter le club
+              Contact the club
             </a>
           </div>
         </form>
@@ -421,13 +434,13 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
           </div>
           <div class="flex shrink-0 items-center gap-3">
             <p id="hint" class="hidden font-mono text-[10px] uppercase tracking-[0.24em] text-claro/60 transition-opacity duration-700 lg:block">
-              Fais glisser la barre · Clique pour ouvrir
+              Drag the rail · Click to open
             </p>
             <button data-personaliza class:list={[gold, 'hidden h-9 px-4 md:flex']}>
               <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 13.5l1-3.5 7-7 2.5 2.5-7 7zM9.5 4l2.5 2.5"></path></svg>
-              Personnalise le tien
+              Customise yours
             </button>
-            <button id="sound" class:list={[round, 'group h-11 w-11 md:h-9 md:w-9']} aria-pressed="false" aria-label="Ambiance sonore">
+            <button id="sound" class:list={[round, 'group h-11 w-11 md:h-9 md:w-9']} aria-pressed="false" aria-label="Ambient sound">
               <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path d="M2.5 6.2v3.6h2.4L8.2 13V3L4.9 6.2z"></path>
                 <path class="hidden group-aria-pressed:block" d="M10.6 5.6a3.4 3.4 0 010 4.8M12.4 3.8a6 6 0 010 8.4"></path>
@@ -463,7 +476,7 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
         <div class="text-center">
           <img src={`${base}${CLUB.crest.src}`} alt="" width={CLUB.crest.width} height={CLUB.crest.height} class="mx-auto h-28 w-auto" />
           <img src={`${base}${CLUB.wordmark.src}`} alt={CLUB.name} width={CLUB.wordmark.width} height={CLUB.wordmark.height} class="mx-auto mt-7 h-8 w-auto" />
-          <p class="mt-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-dorado">Le vestiaire · {SEASON}</p>
+          <p class="mt-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-dorado">The locker room · {SEASON}</p>
           <div class="mx-auto mt-7 h-px w-48 overflow-hidden bg-white/15">
             <div id="loader-bar" class="h-full w-[8%] bg-dorado transition-[width] duration-700"></div>
           </div>
@@ -473,7 +486,7 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
 
     <!-- versión accesible / sin WebGL -->
     <section id="fallback" class="sr-only">
-      <h2>Effectif {CLUB.name} {SEASON}</h2>
+      <h2>{CLUB.name} squad {SEASON}</h2>
       <ul>
         {
           SQUAD.map((p) => (
@@ -510,11 +523,11 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
       );
       const posLabel = (pos: Pos) => POSITIONS.find((p) => p.key === pos)!.label;
       const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
-      const HOME_TITLE = `${CLUB.siteName} · Effectif ${SEASON}`;
+      const HOME_TITLE = `${CLUB.siteName} · Squad ${SEASON}`;
       const touch = matchMedia('(hover: none)').matches;
       const photo = (p: Player) => p.foto ?? `${BASE}/jugadores/${p.dorsal}.webp`;
       const fullName = (p: Player) => `${p.nombre} ${p.apellido}`.trim();
-      if (touch) $('#hint').textContent = 'Fais glisser la barre · Touche pour ouvrir';
+      if (touch) $('#hint').textContent = 'Drag the rail · Tap to open';
 
       // ---------------------------------------------------------------- ficha
       const fillCard = (p: Player) => {
@@ -525,7 +538,7 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
         $('#card-flag').hidden = !p.bandera;
         $('#card-last').textContent = p.apellido;
         $<HTMLImageElement>('#card-photo').src = photo(p);
-        $('#card-rol').textContent = p.capitan ? `${p.rol} · Capitaine` : p.rol;
+        $('#card-rol').textContent = p.capitan ? `${p.rol} · Captain` : p.rol;
         const s = STATS[p.dorsal];
         // une ligne sans donnée disparaît de la fiche
         const row = (id: string, value: string | undefined) => {
@@ -534,10 +547,10 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
         };
         row('#card-pie', p.pie);
         row('#card-altura', p.altura ? `${p.altura} cm` : undefined);
-        row('#card-vnd', s ? `${s.v} V · ${s.n} N · ${s.d} D` : undefined);
-        row('#card-note', s ? s.note.toFixed(1).replace('.', ',') : undefined);
+        row('#card-vnd', s ? `${s.v} W · ${s.n} D · ${s.d} L` : undefined);
+        row('#card-note', s ? s.note.toFixed(1) : undefined);
         $('#st-pj').textContent = s ? String(s.pj) : '–';
-        $('#st-tit').textContent = s && s.pj ? `${Math.round((s.v / s.pj) * 100)} %` : '';
+        $('#st-tit').textContent = s && s.pj ? `${Math.round((s.v / s.pj) * 100)}%` : '';
         $('#st-min').textContent = s ? String(s.asist) : '–';
         $('#st-goles').textContent = s ? String(s.goles) : '–';
         $('#st-asist').textContent = '';
@@ -552,7 +565,7 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
       const numInput = $<HTMLInputElement>('#cu-num');
       const customQuery = () => {
         const q = new URLSearchParams();
-        if (nameInput.value) q.set('nom', nameInput.value);
+        if (nameInput.value) q.set('name', nameInput.value);
         if (numInput.value) q.set('numero', numInput.value);
         return q.size ? `?${q}` : '';
       };
@@ -565,7 +578,7 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
       };
       const titleFor = (t: Target) =>
         t === 'custom'
-          ? `Personnalise ton maillot · ${CLUB.name} ${SEASON}`
+          ? `Customise your shirt · ${CLUB.name} ${SEASON}`
           : t
             ? `${fullName(t)} · N°${t.dorsal} · ${CLUB.name} ${SEASON}`
             : HOME_TITLE;
@@ -583,10 +596,10 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
           if (navigator.share) await navigator.share({ title: document.title, text, url });
           else {
             await navigator.clipboard.writeText(url);
-            toast('Lien copié');
+            toast('Link copied');
           }
         } catch (err) {
-          if ((err as Error).name !== 'AbortError') toast('Partage impossible');
+          if ((err as Error).name !== 'AbortError') toast('Sharing failed');
         }
       };
 
@@ -598,7 +611,7 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
         wantsSound = false;
         sound.setEnabled(on, confirm);
         soundBtn.setAttribute('aria-pressed', String(on));
-        soundBtn.setAttribute('aria-label', on ? "Couper l'ambiance sonore" : "Activer l'ambiance sonore");
+        soundBtn.setAttribute('aria-label', on ? 'Mute ambient sound' : 'Turn on ambient sound');
         try {
           localStorage.setItem('vestuario-sonido', on ? '1' : '0');
         } catch {}
@@ -655,7 +668,7 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
             sound.tick();
             $('#cap-num').textContent = String(p.dorsal);
             $('#cap-name').textContent = fullName(p);
-            $('#cap-meta').textContent = p.capitan ? `${p.rol} · Capitaine` : p.rol;
+            $('#cap-meta').textContent = p.capitan ? `${p.rol} · Captain` : p.rol;
           },
           onSelect(p) {
             const target: Target = p ? (p.id === 'custom' ? 'custom' : p) : null;
@@ -751,7 +764,7 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
         $('#card-next').addEventListener('click', () => room.step(1));
         $('#card-share').addEventListener('click', () => {
           if (current && current !== 'custom') {
-            share(location.origin + pathFor(current), `${fullName(current)}, n°${current.dorsal} ${CLUB.of}`);
+            share(location.origin + pathFor(current), `${fullName(current)}, no. ${current.dorsal}, ${CLUB.name}`);
           }
         });
 
@@ -785,7 +798,7 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
           // estampar es caro: se espera a que deje de teclear un instante
           clearTimeout(stamp);
           stamp = window.setTimeout(() => {
-            room.setCustom(name || 'TON NOM', number || '12');
+            room.setCustom(name || 'YOUR NAME', number || '12');
             if (current === 'custom') history.replaceState(null, '', pathFor('custom'));
           }, 110);
         };
@@ -803,11 +816,11 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
         for (const btn of document.querySelectorAll('[data-personaliza]')) btn.addEventListener('click', () => openCustom());
         $('#card-custom').addEventListener('click', () => openCustom(current && current !== 'custom' ? current : undefined));
         $('#cu-share').addEventListener('click', () =>
-          share(location.origin + pathFor('custom'), `Regarde mon maillot ${CLUB.of}`),
+          share(location.origin + pathFor('custom'), `Check out my ${CLUB.name} shirt`),
         );
         // un enlace compartido trae el diseño en la dirección
         const q = new URLSearchParams(location.search);
-        nameInput.value = cleanName(q.get('nom') ?? q.get('nombre') ?? '');
+        nameInput.value = cleanName(q.get('name') ?? q.get('nom') ?? q.get('nombre') ?? '');
         numInput.value = cleanNumber(q.get('numero') ?? q.get('dorsal') ?? '');
         syncCustom();
 
@@ -857,7 +870,7 @@ const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/
           if (!matches.length) {
             const li = document.createElement('li');
             li.className = 'px-2.5 py-3 text-base text-claro/50 md:py-2 md:text-sm';
-            li.textContent = 'Aucun joueur avec ce nom ou ce numéro';
+            li.textContent = 'No player with that name or number';
             results.append(li);
           }
           results.children[cursor]?.scrollIntoView({ block: 'nearest' });

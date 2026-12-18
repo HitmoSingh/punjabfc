@@ -1,7 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Reveal } from "@/components/reveal"
-import { gurmukhi } from "@/app/fonts"
 
 // Sources: SportEasy (club dashboard and 2026/27 stats) and @punjabfc.paris posts, December 2026.
 
@@ -77,11 +76,11 @@ export default function StoryPage() {
     <main className="w-full bg-[#05070b] text-white">
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-white/8">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(242,163,33,0.14),transparent_40%),radial-gradient(circle_at_85%_80%,rgba(242,163,33,0.06),transparent_35%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(249,186,50,0.14),transparent_40%),radial-gradient(circle_at_85%_80%,rgba(249,186,50,0.06),transparent_35%)]" />
         <div className="container-shell relative grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[1.25fr_0.75fr]">
           <Reveal>
             <div className="inline-flex items-center gap-3">
-              <span className="h-px w-10 bg-[#f2a321]" />
+              <span className="h-px w-10 bg-[#f9ba32]" />
               <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#f1bf43]">Our Story · Est. 2015</span>
             </div>
             <h1
@@ -89,11 +88,11 @@ export default function StoryPage() {
               className="mt-6 text-[52px] font-black uppercase leading-[0.92] tracking-[-0.05em] md:text-[96px]"
             >
               From{" "}
-              <span lang="pa" className={`${gurmukhi.className} tracking-normal text-[#f2a321]`}>
+              <span lang="pa" className="font-[family-name:var(--font-baloo)] tracking-normal text-[#f9ba32]">
                 ਪੰਜਾਬ
               </span>
               <br />
-              to <span className="text-[#1238ff]">Paris</span>
+              to <span className="text-[#3a4bff]">Paris</span>
             </h1>
             <p className="mt-8 max-w-[620px] text-[17px] leading-8 text-white/62">
               Punjab Football Club started with a simple idea: give the Punjabi community of Paris
@@ -104,7 +103,7 @@ export default function StoryPage() {
 
           <Reveal delay={0.1}>
             <div className="relative mx-auto aspect-square w-full max-w-[380px]">
-              <div className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(242,163,33,0.28),transparent_70%)] blur-2xl" />
+              <div className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(249,186,50,0.28),transparent_70%)] blur-2xl" />
               <Image src="/images/logopfc.png" alt="Punjab F.C. crest" fill className="object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]" />
             </div>
           </Reveal>
@@ -116,7 +115,7 @@ export default function StoryPage() {
         <div className="container-shell grid grid-cols-2 gap-8 py-12 md:grid-cols-4">
           {numbers.map((item, i) => (
             <Reveal key={item.label} delay={i * 0.05}>
-              <div className="border-l border-[#f2a321]/60 pl-5">
+              <div className="border-l border-[#f9ba32]/60 pl-5">
                 <div className="text-[44px] font-black leading-none tracking-[-0.04em] md:text-[56px]">{item.value}</div>
                 <div className="mt-2 text-[10px] uppercase tracking-[0.25em] text-white/45">{item.label}</div>
               </div>
@@ -128,7 +127,7 @@ export default function StoryPage() {
       {/* Origin */}
       <section className="container-shell grid gap-10 py-20 lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal>
-          <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f2a321]">Where it began</div>
+          <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f9ba32]">Where it began</div>
           <h2 className="mt-4 text-[32px] font-black uppercase leading-[0.95] tracking-[-0.03em] sm:text-[40px] md:text-[54px]">
             From our neighbourhoods to competition pitches
           </h2>
@@ -158,14 +157,14 @@ export default function StoryPage() {
       <section className="border-y border-white/8 bg-[#0d0f14]">
         <div className="container-shell py-20">
           <Reveal>
-            <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f2a321]">Our journey</div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f9ba32]">Our journey</div>
             <h2 className="mt-4 text-[32px] font-black uppercase leading-[0.95] tracking-[-0.03em] sm:text-[40px] md:text-[54px]">A decade of football</h2>
           </Reveal>
 
           <ol className="relative mt-12 border-l border-white/10">
             {milestones.map((m, i) => (
               <li key={m.year + m.title} className="relative pb-10 pl-8 last:pb-0 md:pl-12">
-                <span className="absolute -left-[7px] top-2 h-3.5 w-3.5 rounded-full border-2 border-[#05070b] bg-[#f2a321]" />
+                <span className="absolute -left-[7px] top-2 h-3.5 w-3.5 rounded-full border-2 border-[#05070b] bg-[#f9ba32]" />
                 <Reveal delay={i * 0.04}>
                   <div className="grid gap-2 md:grid-cols-[140px_1fr] md:gap-8">
                     <div className="text-[13px] font-black uppercase tracking-[0.2em] text-[#f1bf43]">{m.year}</div>
@@ -184,9 +183,9 @@ export default function StoryPage() {
       {/* DFT */}
       <section className="container-shell grid gap-10 py-20 lg:grid-cols-[1.1fr_0.9fr]">
         <Reveal>
-          <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f2a321]">Desi Football Tournament</div>
+          <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f9ba32]">Desi Football Tournament</div>
           <h2 className="mt-4 text-[32px] font-black uppercase leading-[0.95] tracking-[-0.03em] sm:text-[40px] md:text-[54px]">
-            More than football. <span className="text-[#f2a321]">Culture.</span>
+            More than football. <span className="text-[#f9ba32]">Culture.</span>
           </h2>
           <p className="mt-6 max-w-[620px] text-[16px] leading-8 text-white/62">
             Every summer, Punjab F.C. hosts the DFT: one day where Desi teams from France and
@@ -207,7 +206,7 @@ export default function StoryPage() {
               ["Bobigny", "Stade Henri Wallon"],
             ].map(([v, l]) => (
               <div key={l} className="flex flex-col justify-end rounded-[8px] border border-white/8 bg-white/[0.03] p-6">
-                <div className="text-[30px] font-black leading-none tracking-[-0.03em] text-[#f2a321]">{v}</div>
+                <div className="text-[30px] font-black leading-none tracking-[-0.03em] text-[#f9ba32]">{v}</div>
                 <div className="mt-2 text-[11px] uppercase tracking-[0.2em] text-white/45">{l}</div>
               </div>
             ))}
@@ -219,7 +218,7 @@ export default function StoryPage() {
       <section className="border-y border-white/8 bg-[#0b0d12]">
         <div className="container-shell py-20">
           <Reveal>
-            <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f2a321]">What we stand for</div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f9ba32]">What we stand for</div>
             <h2 className="mt-4 text-[32px] font-black uppercase leading-[0.95] tracking-[-0.03em] sm:text-[40px] md:text-[54px]">Every player matters</h2>
           </Reveal>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -250,7 +249,7 @@ export default function StoryPage() {
             </Link>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f2a321]">The threads of pride</div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f9ba32]">The threads of pride</div>
             <h2 className="mt-4 text-[36px] font-black uppercase leading-[0.95] tracking-[-0.03em] md:text-[46px]">
               Rooted in Punjab. Representing in Paris.
             </h2>
@@ -276,7 +275,7 @@ export default function StoryPage() {
       <section className="border-t border-white/8 bg-[#0d0f14]">
         <div className="container-shell py-20">
           <Reveal>
-            <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f2a321]">The club today</div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f9ba32]">The club today</div>
             <h2 className="mt-4 text-[32px] font-black uppercase leading-[0.95] tracking-[-0.03em] sm:text-[40px] md:text-[54px]">Season 2026/27 so far</h2>
           </Reveal>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -298,7 +297,7 @@ export default function StoryPage() {
                     ))}
                   </div>
                   <div className="mt-6 border-t border-white/8 pt-4 text-[13px] uppercase tracking-[0.15em] text-white/55">
-                    Goals <span className="font-black text-[#f2a321]">{t.scored}</span> scored ·{" "}
+                    Goals <span className="font-black text-[#f9ba32]">{t.scored}</span> scored ·{" "}
                     <span className="font-black text-white">{t.conceded}</span> conceded
                   </div>
                 </div>
@@ -312,7 +311,7 @@ export default function StoryPage() {
       {/* CTA */}
       <section className="container-shell py-16">
         <Reveal>
-          <div className="rounded-[8px] bg-[#f2a321] px-8 py-14 text-black md:px-12">
+          <div className="rounded-[8px] bg-[#f9ba32] px-8 py-14 text-black md:px-12">
             <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-black/60">Together We Roar</div>
             <h2 className="mt-4 max-w-[760px] text-[38px] font-black uppercase leading-[0.95] tracking-[-0.03em] md:text-[50px]">
               The next chapter is written with you.

@@ -3,14 +3,14 @@
   "name": "MondayAssos",
   "url": "https://punjab-fc-mondayassos.sporteasy.net",
   "season": "2026-2027",
-  "updatedAt": "2026-12-12T15:44:17.505Z",
+  "updatedAt": "2026-12-15T10:04:33.821Z",
   "players": [
     {
       "slug": null,
       "firstName": "Mickael",
       "lastName": "Lis",
       "displayName": "Mickael Lis",
-      "played": 10,
+      "played": 11,
       "wins": 7,
       "draws": 0,
       "losses": 3,
@@ -34,7 +34,7 @@
       "firstName": "Mohit",
       "lastName": "Singh",
       "displayName": "Mohit Singh",
-      "played": 10,
+      "played": 11,
       "wins": 7,
       "draws": 0,
       "losses": 3,
@@ -74,6 +74,30 @@
       }
     },
     {
+      "slug": null,
+      "firstName": "Rayan",
+      "lastName": "Mohamdi",
+      "displayName": "Rayan Mohamdi",
+      "played": 9,
+      "wins": 6,
+      "draws": 0,
+      "losses": 2,
+      "goals": 13,
+      "assists": 6,
+      "motm": 1,
+      "rating": {
+        "avg": 7.4,
+        "max": 9,
+        "min": 5
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
       "slug": "sohab-sheikh",
       "firstName": "Sohab",
       "lastName": "Sheikh",
@@ -99,34 +123,10 @@
     },
     {
       "slug": null,
-      "firstName": "Rayan",
-      "lastName": "Mohamdi",
-      "displayName": "Rayan Mohamdi",
-      "played": 8,
-      "wins": 6,
-      "draws": 0,
-      "losses": 2,
-      "goals": 13,
-      "assists": 6,
-      "motm": 1,
-      "rating": {
-        "avg": 7.4,
-        "max": 9,
-        "min": 5
-      },
-      "cards": {
-        "yellow": 0,
-        "red": 0,
-        "white": 0,
-        "blue": 0
-      }
-    },
-    {
-      "slug": null,
       "firstName": "Zishan",
       "lastName": "Amjad",
       "displayName": "Zishan Amjad",
-      "played": 8,
+      "played": 9,
       "wins": 6,
       "draws": 0,
       "losses": 2,
@@ -150,7 +150,7 @@
       "firstName": "Gurnav",
       "lastName": "Singh",
       "displayName": "Gurnav Singh",
-      "played": 7,
+      "played": 8,
       "wins": 4,
       "draws": 0,
       "losses": 3,
@@ -219,6 +219,30 @@
     },
     {
       "slug": null,
+      "firstName": "Dudley",
+      "lastName": "Charles",
+      "displayName": "Dudley Charles",
+      "played": 3,
+      "wins": 1,
+      "draws": 0,
+      "losses": 1,
+      "goals": 5,
+      "assists": 0,
+      "motm": 0,
+      "rating": {
+        "avg": 6,
+        "max": 8,
+        "min": 4
+      },
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
+      "slug": null,
       "firstName": "Abdu",
       "lastName": "",
       "displayName": "Abdu",
@@ -233,30 +257,6 @@
         "avg": 6.5,
         "max": 7,
         "min": 6
-      },
-      "cards": {
-        "yellow": 0,
-        "red": 0,
-        "white": 0,
-        "blue": 0
-      }
-    },
-    {
-      "slug": null,
-      "firstName": "Dudley",
-      "lastName": "Charles",
-      "displayName": "Dudley Charles",
-      "played": 2,
-      "wins": 1,
-      "draws": 0,
-      "losses": 1,
-      "goals": 5,
-      "assists": 0,
-      "motm": 0,
-      "rating": {
-        "avg": 6,
-        "max": 8,
-        "min": 4
       },
       "cards": {
         "yellow": 0,
@@ -354,6 +354,26 @@
       }
     },
     {
+      "slug": "sahej-randhawa",
+      "firstName": "Sahej",
+      "lastName": "Singh",
+      "displayName": "Sahej Singh",
+      "played": 2,
+      "wins": 1,
+      "draws": 0,
+      "losses": 0,
+      "goals": 0,
+      "assists": 0,
+      "motm": 0,
+      "rating": null,
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
       "slug": null,
       "firstName": "Awais",
       "lastName": "Khan",
@@ -378,6 +398,26 @@
       }
     },
     {
+      "slug": null,
+      "firstName": "Imran",
+      "lastName": "Safi",
+      "displayName": "Imran Safi",
+      "played": 1,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "goals": 0,
+      "assists": 0,
+      "motm": 0,
+      "rating": null,
+      "cards": {
+        "yellow": 0,
+        "red": 0,
+        "white": 0,
+        "blue": 0
+      }
+    },
+    {
       "slug": "muhammed-abdullah",
       "firstName": "Muhammed",
       "lastName": "Abdullah",
@@ -394,26 +434,6 @@
         "max": 7,
         "min": 7
       },
-      "cards": {
-        "yellow": 0,
-        "red": 0,
-        "white": 0,
-        "blue": 0
-      }
-    },
-    {
-      "slug": "sahej-randhawa",
-      "firstName": "Sahej",
-      "lastName": "Singh",
-      "displayName": "Sahej Singh",
-      "played": 1,
-      "wins": 1,
-      "draws": 0,
-      "losses": 0,
-      "goals": 0,
-      "assists": 0,
-      "motm": 0,
-      "rating": null,
       "cards": {
         "yellow": 0,
         "red": 0,
@@ -586,6 +606,20 @@
       "scoreFor": 5,
       "scoreAgainst": 11,
       "result": "L"
+    },
+    {
+      "id": "56848154",
+      "date": "2026-12-14T20:00:00.000Z",
+      "title": "Real Dugny - Punjab FC",
+      "competition": "Match amical",
+      "competitionType": "friendly_match",
+      "opponent": "Real Dugny",
+      "home": false,
+      "location": "Stade Léo Lagrange",
+      "played": false,
+      "scoreFor": null,
+      "scoreAgainst": null,
+      "result": null
     }
   ]
 }

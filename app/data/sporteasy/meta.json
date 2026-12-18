@@ -1,22 +1,23 @@
 {
-  "lastRun": "2026-12-12T15:44:17.505Z",
+  "lastRun": "2026-12-15T10:04:33.821Z",
   "ok": true,
   "teams": {
     "fc-punjab": {
-      "lastSuccess": "2026-12-12T15:44:17.505Z",
+      "lastSuccess": "2026-12-15T10:04:33.821Z",
       "error": null,
       "warnings": [],
       "unmatched": [
         "Guptfauj Singh",
         "Mickael Lis",
         "Karan Gouss",
+        "Imran Safi",
         "Ajay Karray",
         "Ilyes",
-        "Imran Safi"
+        "Manjot Singh"
       ]
     },
     "mondayassos": {
-      "lastSuccess": "2026-12-12T15:44:17.505Z",
+      "lastSuccess": "2026-12-15T10:04:33.821Z",
       "error": null,
       "warnings": [],
       "unmatched": [
@@ -24,13 +25,14 @@
         "Rayan Mohamdi",
         "Zishan Amjad",
         "Guptfauj Singh",
-        "Abdu",
         "Dudley Charles",
+        "Abdu",
         "Ilyes",
         "Karan Gouss",
         "Medhi Ben Hamoudi",
         "Rajeeb Rayammara",
-        "Awais Khan"
+        "Awais Khan",
+        "Imran Safi"
       ]
     }
   }

@@ -10,7 +10,7 @@ import '@club/theme.css';
 import { CLUB, SEASON } from '../club';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const title = `Convocation en vidéo · ${CLUB.name} ${SEASON}`;
+const title = `Squad call-up video · ${CLUB.name} ${SEASON}`;
 const next = CLUB.callup.next;
 
 const fieldLabel = 'font-mono text-[10px] uppercase tracking-[0.2em] text-claro/55';
@@ -26,7 +26,7 @@ const ghost =
   'flex h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-5 font-mono text-[11px] uppercase tracking-[0.16em] text-claro/80 transition-colors hover:border-white/50 hover:text-claro disabled:opacity-40';
 ---
 
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/png" href={`${base}/escudo/favicon.png`} />
@@ -34,7 +34,7 @@ const ghost =
     <meta name="theme-color" content="#05070b" />
     <meta name="robots" content="noindex" />
     <title>{title}</title>
-    <meta name="description" content={`Crée la vidéo de convocation ${CLUB.of} avec les maillots du vestiaire 3D.`} />
+    <meta name="description" content={`Create the ${CLUB.name} squad call-up video with the shirts from the 3D locker room.`} />
   </head>
   <body class="min-h-dvh bg-fondo font-sans text-claro antialiased">
     <main class="mx-auto grid max-w-6xl gap-8 px-4 pb-10 pt-[max(1.25rem,env(safe-area-inset-top))] md:grid-cols-[minmax(0,1fr)_auto] md:px-8 md:pt-8">
@@ -45,28 +45,28 @@ const ghost =
           <div id="loading" class="absolute inset-0 grid place-items-center bg-fondo transition-opacity duration-500 data-[done=true]:pointer-events-none data-[done=true]:opacity-0">
             <div class="text-center">
               <img src={`${base}${CLUB.crest.src}`} alt="" width={CLUB.crest.width} height={CLUB.crest.height} class="mx-auto h-20 w-auto" />
-              <p class="mt-5 font-mono text-[10px] uppercase tracking-[0.3em] text-dorado">Préparation du vestiaire</p>
+              <p class="mt-5 font-mono text-[10px] uppercase tracking-[0.3em] text-dorado">Preparing the locker room</p>
             </div>
           </div>
           <div id="busy" hidden class="absolute inset-x-0 bottom-0 bg-black/75 px-5 py-4 backdrop-blur">
-            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-claro/80">Enregistrement de la vidéo · <span id="busy-pct">0 %</span></p>
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-claro/80">Recording the video · <span id="busy-pct">0 %</span></p>
             <div class="mt-2 h-1 overflow-hidden rounded bg-white/15"><div id="busy-bar" class="h-full w-0 bg-dorado"></div></div>
           </div>
         </div>
         <div class="mx-auto mt-4 flex max-w-sm flex-wrap justify-center gap-2">
           <button id="export" class:list={[gold, 'flex-1']} disabled>
             <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 2v8.5M4.5 7L8 10.5 11.5 7M2.5 13.5h11"></path></svg>
-            Descargar vídeo
+            Download video
           </button>
-          <button id="replay" class={ghost} aria-label="Revoir depuis le début">
+          <button id="replay" class={ghost} aria-label="Replay from the start">
             <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8a5 5 0 105-5H5.5M7.5 1L5 3.2 7.5 5.4"></path></svg>
           </button>
         </div>
         <div id="result" hidden class="mx-auto mt-3 flex max-w-sm gap-2">
-          <a id="save" class:list={[ghost, 'flex-1']} download="convocation.mp4">Enregistrer</a>
-          <button id="share" hidden class:list={[ghost, 'flex-1']}>Partager</button>
+          <a id="save" class:list={[ghost, 'flex-1']} download="call-up.mp4">Save</a>
+          <button id="share" hidden class:list={[ghost, 'flex-1']}>Share</button>
         </div>
-        <p id="note" class="mx-auto mt-3 max-w-sm text-center text-xs text-claro/50">Vertical 1080×1920, prêt pour les reels et les stories. Ajoute la musique dans Instagram.</p>
+        <p id="note" class="mx-auto mt-3 max-w-sm text-center text-xs text-claro/50">Vertical 1080×1920, ready for reels and stories. Add the music in Instagram.</p>
       </aside>
 
       <!-- editor -->
@@ -74,25 +74,25 @@ const ghost =
         <div class="flex items-center gap-3">
           <img src={`${base}${CLUB.crest.src}`} alt={CLUB.crest.alt} width={CLUB.crest.width} height={CLUB.crest.height} class="h-12 w-auto" />
           <div>
-            <h1 class="font-display text-4xl uppercase leading-none">Convocation</h1>
+            <h1 class="font-display text-4xl uppercase leading-none">Call-up</h1>
             <p class="mt-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-dorado">{CLUB.name} · {SEASON}</p>
           </div>
-          <a href={`${base}/`} class:list={[small, 'ml-auto']}>← Vestiaire</a>
+          <a href={`${base}/`} class:list={[small, 'ml-auto']}>← Locker room</a>
         </div>
         <p class="mt-5 max-w-prose text-sm text-claro/65">
-          Marca los convocados y el partido: las perchas llegan a la barra una a una, por bloques, y descargas el vídeo vertical para tus redes.
+          Pick the squad and the match: the hangers arrive on the rail one by one, line by line, then download the vertical video for your socials.
         </p>
 
         <fieldset class="mt-7">
           <legend class={fieldLabel}>Match</legend>
           <div class="mt-3 grid grid-cols-2 gap-3">
-            <label class="col-span-2 block"><span class={fieldLabel}>Adversaire</span><input id="rival" class={field} autocomplete="off" value={next.rival} placeholder="Nom de l'adversaire" /></label>
-            <label class="block"><span class={fieldLabel}>Journée</span><input id="jornada" class={field} inputmode="numeric" autocomplete="off" value={next.jornada} placeholder="11" /></label>
-            <label class="block"><span class={fieldLabel}>Jour et heure</span><input id="fecha" class={field} autocomplete="off" value={next.fecha} placeholder="Dim 14 déc · 15:00" /></label>
-            <label class="col-span-2 block"><span class={fieldLabel}>Terrain</span><input id="campo" class={field} autocomplete="off" value={next.campo} placeholder={CLUB.stadium} /></label>
-            <div class="col-span-2 flex gap-2" role="group" aria-label="Domicile ou extérieur">
-              <button data-casa="1" class={toggle} aria-pressed={String(next.casa)}>Domicile</button>
-              <button data-casa="0" class={toggle} aria-pressed={String(!next.casa)}>Extérieur</button>
+            <label class="col-span-2 block"><span class={fieldLabel}>Opponent</span><input id="rival" class={field} autocomplete="off" value={next.rival} placeholder="Opponent name" /></label>
+            <label class="block"><span class={fieldLabel}>Matchday</span><input id="jornada" class={field} inputmode="numeric" autocomplete="off" value={next.jornada} placeholder="11" /></label>
+            <label class="block"><span class={fieldLabel}>Day and time</span><input id="fecha" class={field} autocomplete="off" value={next.fecha} placeholder="Sun 14 Dec · 3pm" /></label>
+            <label class="col-span-2 block"><span class={fieldLabel}>Ground</span><input id="campo" class={field} autocomplete="off" value={next.campo} placeholder={CLUB.stadium} /></label>
+            <div class="col-span-2 flex gap-2" role="group" aria-label="Home or away">
+              <button data-casa="1" class={toggle} aria-pressed={String(next.casa)}>Home</button>
+              <button data-casa="0" class={toggle} aria-pressed={String(!next.casa)}>Away</button>
             </div>
           </div>
         </fieldset>
@@ -100,18 +100,18 @@ const ghost =
         <fieldset class="mt-7">
           <legend class={fieldLabel}>Format</legend>
           <div class="mt-3 flex gap-2" role="group">
-            <button data-mode="c" class={toggle} aria-pressed="true">Convocation</button>
-            <button data-mode="o" class={toggle} aria-pressed="false">Onze et remplaçants</button>
+            <button data-mode="c" class={toggle} aria-pressed="true">Call-up</button>
+            <button data-mode="o" class={toggle} aria-pressed="false">Starting XI and subs</button>
           </div>
           <p id="mode-help" class="mt-2 text-xs text-claro/50"></p>
         </fieldset>
 
         <fieldset class="mt-7">
           <div class="flex flex-wrap items-center gap-2">
-            <legend class={fieldLabel}>Joueurs</legend>
+            <legend class={fieldLabel}>Players</legend>
             <span id="count" class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-dorado"></span>
-            <button id="all" class:list={[small, 'ml-auto']}>Tous</button>
-            <button id="none" class={small}>Aucun</button>
+            <button id="all" class:list={[small, 'ml-auto']}>All</button>
+            <button id="none" class={small}>None</button>
           </div>
           <div id="players" class="mt-3 space-y-5"></div>
         </fieldset>
@@ -155,8 +155,8 @@ const ghost =
       const sections = (): Section[] => {
         if (mode === 'c') return POSITIONS.map((p) => ({ label: p.label, players: SQUAD.filter((s) => s.pos === p.key && called.has(s.dorsal)) }));
         return [
-          { label: 'Onze de départ', players: SQUAD.filter((s) => starters.has(s.dorsal)) },
-          { label: 'Remplaçants', players: SQUAD.filter((s) => called.has(s.dorsal) && !starters.has(s.dorsal)) },
+          { label: 'Starting XI', players: SQUAD.filter((s) => starters.has(s.dorsal)) },
+          { label: 'Substitutes', players: SQUAD.filter((s) => called.has(s.dorsal) && !starters.has(s.dorsal)) },
         ];
       };
 
@@ -172,7 +172,7 @@ const ghost =
 
       // ------------------------------------------------------------------ lista de jugadores
       const state = (p: Player) => (!called.has(p.dorsal) ? 'out' : mode === 'o' && starters.has(p.dorsal) ? 'start' : 'in');
-      const STATE_LABEL = { out: 'Absent', in: 'Convoqué', start: 'Titulaire' };
+      const STATE_LABEL = { out: 'Out', in: 'Called up', start: 'Starter' };
       const players = $('#players');
       players.innerHTML = POSITIONS.map(
         (pos) => `<div>
@@ -198,9 +198,9 @@ const ghost =
           b.querySelector('[data-label]')!.textContent = STATE_LABEL[s];
         }
         const n = called.size, t = [...starters].filter((d) => called.has(d)).length;
-        $('#count').textContent = mode === 'o' ? `${t} titulaires · ${n - t} remplaçants` : `${n} convoqués`;
+        $('#count').textContent = mode === 'o' ? `${t} starters · ${n - t} subs` : `${n} called up`;
         $('#mode-help').textContent =
-          mode === 'o' ? 'Touche un joueur pour le passer de convoqué à titulaire, puis de titulaire à absent.' : 'Touche un joueur pour le retirer ou le reconvoquer.';
+          mode === 'o' ? 'Tap a player to move them from called up to starter, then from starter to out.' : 'Tap a player to remove them or call them up again.';
         for (const b of document.querySelectorAll<HTMLElement>('[data-mode]')) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
         for (const b of document.querySelectorAll<HTMLElement>('[data-casa]')) b.setAttribute('aria-pressed', String((b.dataset.casa === '1') === casa));
       };
@@ -291,7 +291,7 @@ const ghost =
         requestAnimationFrame(loop);
       } catch (err) {
         console.error(err);
-        $('#loading').querySelector('p')!.textContent = 'Ce navigateur ne peut pas afficher le vestiaire 3D';
+        $('#loading').querySelector('p')!.textContent = 'This browser cannot display the 3D locker room';
       }
 
       $('#replay').addEventListener('click', () => callup?.restart());
@@ -311,8 +311,8 @@ const ghost =
             $('#busy-pct').textContent = `${Math.round(done * 100)} %`;
             $('#busy-bar').style.width = `${done * 100}%`;
           });
-          const slug = (match().rival || 'partido').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-          file = new File([raw], `convocation-${slug}.${raw.name.split('.').pop()}`, { type: raw.type });
+          const slug = (match().rival || 'match').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          file = new File([raw], `call-up-${slug}.${raw.name.split('.').pop()}`, { type: raw.type });
           const save = $<HTMLAnchorElement>('#save');
           URL.revokeObjectURL(save.href);
           save.href = URL.createObjectURL(file);
@@ -323,7 +323,7 @@ const ghost =
           if (!matchMedia('(pointer: coarse)').matches) save.click();
         } catch (err) {
           console.error(err);
-          alert("Impossible d'enregistrer la vidéo dans ce navigateur. Essaie avec Chrome ou Safari à jour.");
+          alert('Could not record the video in this browser. Try an up-to-date Chrome or Safari.');
         } finally {
           recording = false;
           btn.disabled = false;
@@ -335,7 +335,7 @@ const ghost =
       $('#share').addEventListener('click', async () => {
         if (!file) return;
         try {
-          await navigator.share({ files: [file], title: `Convocation · ${CLUB.name}` });
+          await navigator.share({ files: [file], title: `Call-up · ${CLUB.name}` });
         } catch {}
       });
     </script>

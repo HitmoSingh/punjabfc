@@ -80,7 +80,7 @@ function card(player?: Player) {
   const kit = player?.pos === 'POR' ? 'portero' : 'campo';
   const { crop } = kits[kit];
   const width = (SHIRT.height * crop.w) / crop.h;
-  const title = player ? `${player.nombre} ${player.apellido}`.trim() : 'Le vestiaire en 3D';
+  const title = player ? `${player.nombre} ${player.apellido}`.trim() : 'The 3D Locker Room';
   const [g0, g1, g2] = OG.glow;
   return el(
     'div',
@@ -100,7 +100,7 @@ function card(player?: Player) {
               src: `data:image/svg+xml;base64,${readFileSync(club(`public${CLUB.wordmark.src}`)).toString('base64')}`,
               width: OG.wordmarkWidth, height: Math.round((OG.wordmarkWidth * CLUB.wordmark.height) / CLUB.wordmark.width),
             }),
-            el('div', { fontFamily: 'Mono', fontSize: 17, letterSpacing: 5, color: OG.gold, marginTop: 12 }, `EFFECTIF ${SEASON}`),
+            el('div', { fontFamily: 'Mono', fontSize: 17, letterSpacing: 5, color: OG.gold, marginTop: 12 }, `SQUAD ${SEASON}`),
           ]),
         ]),
         player
@@ -110,7 +110,7 @@ function card(player?: Player) {
         el(
           'div',
           { fontFamily: 'Mono', fontSize: 20, letterSpacing: 5, color: 'rgba(243,234,219,0.62)', marginTop: 20, textTransform: 'uppercase' },
-          player ? `${POSITIONS.find((p) => p.key === player.pos)!.label} · ${player.rol}` : `Les ${SQUAD.length} maillots, un par joueur`,
+          player ? `${POSITIONS.find((p) => p.key === player.pos)!.label} · ${player.rol}` : `${SQUAD.length} shirts, one for every player`,
         ),
       ]),
       el(

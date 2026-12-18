@@ -266,7 +266,7 @@ export function PlayersTable({ players }: { players: SportEasyPlayer[] }) {
                 <button
                   type="button"
                   onClick={() => setSort(c.key)}
-                  className={`uppercase tracking-[0.16em] transition hover:text-white ${sort === c.key ? "text-[#f2a321]" : ""}`}
+                  className={`uppercase tracking-[0.16em] transition hover:text-white ${sort === c.key ? "text-[#f9ba32]" : ""}`}
                 >
                   {c.label}
                   {sort === c.key ? " ↓" : ""}
@@ -281,7 +281,7 @@ export function PlayersTable({ players }: { players: SportEasyPlayer[] }) {
               <td className="py-3 tabular-nums text-white/40">{i + 1}</td>
               <td className="sticky left-0 z-10 bg-[#0e121a] py-3 pr-3 font-semibold whitespace-nowrap text-white md:bg-transparent">
                 {p.slug ? (
-                  <Link href={`/team/${p.slug}`} className="hover:text-[#f2a321]">
+                  <Link href={`/team/${p.slug}`} className="hover:text-[#f9ba32]">
                     {p.displayName}
                   </Link>
                 ) : (

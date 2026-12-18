@@ -5,14 +5,14 @@ import ContactForm from './ContactForm';
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-// Le vestiaire 3D ouvre cette page avec ?sujet=Maillot 7 | MOHIT&taille=L pour pré-remplir la commande.
+// Le vestiaire 3D ouvre cette page avec ?sujet=Shirt 7 | MOHIT&taille=L pour pré-remplir la commande.
 export default async function ContactPage({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
   const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? '';
   const sujet = first(params.sujet);
   const taille = first(params.taille);
   const message = sujet
-    ? `Bonjour, je souhaite commander ce maillot : ${sujet}${taille ? `, taille ${taille}` : ''}.`
+    ? `Hello, I would like to order this shirt: ${sujet}${taille ? `, size ${taille}` : ''}.`
     : '';
 
   return (

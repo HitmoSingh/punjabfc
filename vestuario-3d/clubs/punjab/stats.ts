@@ -17,7 +17,7 @@ export interface Stats {
   note: number;
 }
 
-export const STATS_INFO = { competicion: 'Championnat', temporada: '2025/2026', fuente: 'SportEasy' };
+export const STATS_INFO = { competicion: 'League', temporada: '2025/26', fuente: 'SportEasy' };
 
 export const STATS: Record<number, Stats> = {
   1: { pj: 30, v: 20, n: 4, d: 6, goles: 0, asist: 0, hdm: 6, note: 6.9 },

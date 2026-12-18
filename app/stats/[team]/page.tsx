@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ team: str
 function Panel({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
   return (
     <section className={`panel rounded-3xl p-6 md:p-8 ${className}`}>
-      <h2 className="text-xs font-semibold uppercase tracking-[0.28em] text-[#f2a321]">{title}</h2>
+      <h2 className="text-xs font-semibold uppercase tracking-[0.28em] text-[#f9ba32]">{title}</h2>
       <div className="mt-6">{children}</div>
     </section>
   )
@@ -79,7 +79,7 @@ export default async function TeamStatsPage({ params }: { params: Promise<{ team
       <Reveal>
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <div className="text-xs font-semibold uppercase tracking-[0.28em] text-[#f2a321]">
+            <div className="text-xs font-semibold uppercase tracking-[0.28em] text-[#f9ba32]">
               Season {data.season.replace("-", "/")}
             </div>
             <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white md:text-6xl">Statistics</h1>
@@ -95,7 +95,7 @@ export default async function TeamStatsPage({ params }: { params: Promise<{ team
                 href={`/stats/${t.id}`}
                 aria-current={t.id === team.id ? "page" : undefined}
                 className={`rounded-full px-5 py-3 text-[12px] font-bold uppercase tracking-[0.16em] transition ${
-                  t.id === team.id ? "bg-[#f2a321] text-black" : "text-white/65 hover:text-white"
+                  t.id === team.id ? "bg-[#f9ba32] text-black" : "text-white/65 hover:text-white"
                 }`}
               >
                 {t.label}
@@ -111,9 +111,9 @@ export default async function TeamStatsPage({ params }: { params: Promise<{ team
         <>
           {next && (
             <Reveal delay={0.05}>
-              <div className="mt-10 flex flex-col gap-4 rounded-3xl border border-[#f2a321]/25 bg-[#f2a321]/[0.07] p-6 md:flex-row md:items-center md:justify-between md:p-8">
+              <div className="mt-10 flex flex-col gap-4 rounded-3xl border border-[#f9ba32]/25 bg-[#f9ba32]/[0.07] p-6 md:flex-row md:items-center md:justify-between md:p-8">
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#f2a321]">Next match</div>
+                  <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#f9ba32]">Next match</div>
                   <div className="mt-2 text-2xl font-semibold text-white md:text-3xl">
                     {team.label} <span className="text-white/40">vs</span> {next.opponent}
                   </div>
